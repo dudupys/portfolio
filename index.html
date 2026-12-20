@@ -51,15 +51,14 @@ img{display:block;max-width:100%}
 #cursor.big span{opacity:1}
 @media(pointer:fine){#cursor{display:block}}
 
-/* navegação: só os links (no celular, só a palavra "menu") à direita,
-   em linguagem comum, sem barra nem cápsulas.
-   A cor do texto acompanha o fundo da seção que está no topo (JS alterna .nav-light). */
-#site-nav{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;transition:color .35s ease}
+/* navegação solta: só os links (no celular, só a palavra "menu") à direita,
+   flutuando sobre o conteúdo, sem barra, cápsula, véu ou desfoque atrás.
+   Só a cor do texto se adapta ao fundo da seção que está no topo
+   (JS alterna .nav-light: branco sobre fundo escuro, escuro sobre claro). */
+#site-nav{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;transition:color .35s ease;pointer-events:none}
+#site-nav a,#site-nav button{pointer-events:auto}
 #site-nav.nav-light{color:var(--ink)}
 html.menu-open #site-nav{color:var(--ink)}
-/* desfoque que some para baixo: o texto que passa atrás do menu não compete com ele */
-#site-nav::before{content:"";position:absolute;top:0;left:0;right:0;height:98px;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(to bottom,#000 42%,transparent);mask-image:linear-gradient(to bottom,#000 42%,transparent)}
-html.menu-open #site-nav::before{display:none}
 .nav-in{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:14px var(--pad)}
 .nav-links{display:flex;align-items:baseline;gap:clamp(18px,3vw,34px)}
 .nav-links a{text-decoration:none;font-size:.98rem;font-weight:550;padding:6px 0;text-underline-offset:5px;text-decoration-thickness:1.5px}
@@ -684,18 +683,8 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   /* sem barra: só a palavra "menu" sublinhada à direita,
      flutuando sobre o conteúdo; a cor acompanha o fundo da seção (JS). */
   .nav-in{padding:12px 20px;align-items:center;z-index:1}
-  /* véu em degradê atrás do "menu": sobre o fundo da própria
-     seção ele some (papel sobre papel, preto sobre preto), mas quando uma
-     foto escura ou um card claro passa por baixo da navegação, o texto não
-     fica mais preto sobre foto nem branco sobre card — o véu acompanha a
-     cor da seção (.nav-light) e desvanece sem borda dura, sem virar barra */
-  #site-nav::before{height:118px;background:linear-gradient(to bottom,rgba(10,10,12,.88),rgba(10,10,12,.72) 58%,rgba(10,10,12,0));-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent);mask-image:linear-gradient(to bottom,#000 62%,transparent);transition:opacity .35s ease}
-  #site-nav::after{content:"";position:absolute;top:0;left:0;right:0;height:118px;pointer-events:none;background:linear-gradient(to bottom,rgba(233,234,230,.94),rgba(233,234,230,.8) 58%,rgba(233,234,230,0));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent);mask-image:linear-gradient(to bottom,#000 62%,transparent);opacity:0;transition:opacity .35s ease}
-  /* uma camada de cada vez: papel sobre papel e preto sobre preto somem,
-     sem faixa cinza permanente atrás do menu */
-  #site-nav.nav-light::before{opacity:0}
-  #site-nav.nav-light::after{opacity:1}
-  html.menu-open #site-nav::after{display:none}
+  /* sem véu nem desfoque atrás: a palavra "menu" fica solta sobre o
+     conteúdo e só muda de cor conforme o fundo da seção (.nav-light) */
   .nav-links{display:none}
   .menu-btn{display:flex;align-items:center;min-height:48px;margin:-12px -4px -12px 0;padding:0 4px;color:inherit}
   .menu-word{font-size:1.02rem;font-weight:650;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
