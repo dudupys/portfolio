@@ -51,22 +51,22 @@ img{display:block;max-width:100%}
 #cursor.big span{opacity:1}
 @media(pointer:fine){#cursor{display:block}}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference;color:#fff}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad)}
-.logo{text-decoration:none;font-weight:850;font-stretch:115%;font-variation-settings:"wdth" 115;text-transform:uppercase;letter-spacing:-.01em;font-size:1.02rem;line-height:1}
-.logo i{color:var(--blue2);font-style:normal}
-.logo small{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.65;margin-top:4px}
-.nav-links{display:flex;align-items:center;gap:clamp(14px,3vw,38px)}
-.nav-links a{text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:8px 0}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:100%;background:#fff;transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.65,0,.35,1)}
-.nav-links a:hover::after{transform:scaleX(1);transform-origin:0 50%}
-.nav-links a.active::after{transform:scaleX(1);transform-origin:0 50%}
-.nav-links a.active{opacity:1}
-.nav-links a{opacity:.82;transition:opacity .25s}
-.nav-links a:hover{opacity:1}
-#clock{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.1em;opacity:.75;white-space:nowrap}
-#clock b{color:var(--blue2);font-weight:700}
-.nav-current,.menu-btn,.mobile-menu{display:none}
+/* navegação: assinatura + links em linguagem comum, sem barra nem cápsulas.
+   A cor do texto acompanha o fundo da seção que está no topo (JS alterna .nav-light). */
+#site-nav{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;transition:color .35s ease}
+#site-nav.nav-light{color:var(--ink)}
+html.menu-open #site-nav{color:var(--ink)}
+/* desfoque que some para baixo: o texto que passa atrás da assinatura não compete com ela */
+#site-nav::before{content:"";position:absolute;top:0;left:0;right:0;height:98px;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(to bottom,#000 42%,transparent);mask-image:linear-gradient(to bottom,#000 42%,transparent)}
+html.menu-open #site-nav::before{display:none}
+.nav-in{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px var(--pad)}
+.logo{text-decoration:none;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:1.45rem;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.nav-links{display:flex;align-items:baseline;gap:clamp(18px,3vw,34px)}
+.nav-links a{text-decoration:none;font-size:.98rem;font-weight:550;padding:6px 0;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.nav-links a:hover{text-decoration:underline}
+.nav-links a.active{text-decoration:underline;text-decoration-color:var(--blue2)}
+#site-nav.nav-light .nav-links a.active{text-decoration-color:var(--blue)}
+.menu-btn,.mobile-menu{display:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;background:var(--ink);overflow:hidden;display:flex;flex-direction:column}
@@ -76,7 +76,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference;co
 .hero-top .dot{color:var(--blue2)}
 .hero-name{position:relative;z-index:2;margin:0}
 .line-mask{overflow:hidden;display:block;padding-bottom:.04em;margin-bottom:-.04em}
-.hero-name .row{display:block;font-size:clamp(3.4rem,13.5vw,12.5rem)}
+.hero-name .row{display:block;font-size:clamp(3.4rem,13.5vw,12.5rem);white-space:nowrap}
 .hero-name .row2{color:transparent;-webkit-text-stroke:2.5px #fff}
 .hero-name .surname{position:absolute;right:clamp(0px,27vw,440px);bottom:-.34em;font-size:clamp(2.2rem,6vw,5rem);color:var(--blue2);transform:rotate(-4deg);z-index:3;text-shadow:0 4px 30px rgba(0,0,0,.55)}
 .hero-photo{perspective:900px;position:absolute;z-index:1;right:var(--pad);top:54%;transform:translateY(-50%) rotate(2.5deg);width:min(27vw,360px);margin:0}
@@ -164,38 +164,36 @@ section{position:relative}
 <div id="progress" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true"><span>ABRIR</span></div>
 
-<nav aria-label="Navegação principal">
+<nav aria-label="Navegação principal" id="site-nav">
   <div class="nav-in">
-    <a class="logo" href="#inicio"><span class="logo-name">Eduardo Vinícius<i>.</i><small>Desenvolvedor de sistemas</small></span></a>
+    <a class="logo" href="#inicio" aria-label="Eduardo Medeiros — voltar ao início">eduardo medeiros</a>
     <div class="nav-links">
       <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#pesquisa">Pesquisa</a><a href="#contato">Contato</a>
-      <span id="clock" aria-label="Hora atual em Ouro Branco, Rio Grande do Norte">OURO BRANCO <b>--:--</b></span>
+      <a href="https://github.com/dudupys" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <span class="nav-current mono" id="nav-current" aria-hidden="true">00 · Início</span>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir o menu de navegação">
-      <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-word" aria-hidden="true">menu</span>
     </button>
   </div>
 </nav>
 
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-  <span class="mm-ghost serif-i" aria-hidden="true">menu</span>
-  <p class="mm-kicker mono">( Menu ) — para onde você quer ir?</p>
+  <p class="mm-title serif-i">nesta página</p>
   <nav class="mm-links" aria-label="Menu de seções">
-    <a href="#sobre"><span class="mm-no mono">( 02 )</span><span class="mm-label display">Sobre <span class="serif-i">mim</span></span><span class="mm-arr" aria-hidden="true">→</span></a>
-    <a href="#projetos"><span class="mm-no mono">( 03 )</span><span class="mm-label display">Projetos <span class="serif-i">reais</span></span><span class="mm-arr" aria-hidden="true">→</span></a>
-    <a href="#pesquisa"><span class="mm-no mono">( 04 )</span><span class="mm-label display">Pesquisa</span><span class="mm-arr" aria-hidden="true">→</span></a>
-    <a href="#habilidades"><span class="mm-no mono">( 05 )</span><span class="mm-label display">Competências</span><span class="mm-arr" aria-hidden="true">→</span></a>
-    <a href="#trajetoria"><span class="mm-no mono">( 06 )</span><span class="mm-label display">Trajetória</span><span class="mm-arr" aria-hidden="true">→</span></a>
-    <a href="#contato"><span class="mm-no mono">( 07 )</span><span class="mm-label display">Contato</span><span class="mm-arr" aria-hidden="true">→</span></a>
+    <a href="#sobre"><span class="mm-label">Sobre mim</span><span class="mm-desc">formação, jeito de trabalhar e o que me move</span><span class="mm-here">você está aqui</span></a>
+    <a href="#projetos"><span class="mm-label">Projetos</span><span class="mm-desc">sistemas que construí, vários com código aberto</span><span class="mm-here">você está aqui</span></a>
+    <a href="#pesquisa"><span class="mm-label">Pesquisa e extensão</span><span class="mm-desc">os quatro projetos em que atuei em 2026</span><span class="mm-here">você está aqui</span></a>
+    <a href="#habilidades"><span class="mm-label">Competências</span><span class="mm-desc">linguagens e ferramentas do meu dia a dia</span><span class="mm-here">você está aqui</span></a>
+    <a href="#trajetoria"><span class="mm-label">Trajetória</span><span class="mm-desc">do primeiro código no IFRN até aqui</span><span class="mm-here">você está aqui</span></a>
+    <a href="#contato"><span class="mm-label">Contato</span><span class="mm-desc">e-mail e redes sociais para falar comigo</span><span class="mm-here">você está aqui</span></a>
   </nav>
   <div class="mm-foot">
-    <div class="mm-socials mono">
-      <a href="https://github.com/dudupys" target="_blank" rel="noopener">GitHub @dudupys ↗</a>
-      <a href="https://www.linkedin.com/in/eduardo-vin%C3%ADcius-344269361/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://www.instagram.com/eduardoviinicius/" target="_blank" rel="noopener">Instagram ↗</a>
+    <div class="mm-socials">
+      <a href="https://github.com/dudupys" target="_blank" rel="noopener">GitHub @dudupys</a>
+      <a href="https://www.linkedin.com/in/eduardo-vin%C3%ADcius-344269361/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/eduardoviinicius/" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <p class="mm-place mono">Ouro Branco — RN, Brasil</p>
+    <p class="mm-place">Ouro Branco, Rio Grande do Norte</p>
   </div>
 </div>
 
@@ -404,8 +402,6 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .res-row p{grid-column:1/-1}
 }
 @media(max-width:820px){
-  #clock{display:none}
-  .nav-links a:nth-child(3){display:none}
   .hero-main{padding-top:104px}
   .hero-photo{position:relative;right:auto;top:auto;transform:rotate(2deg);width:min(72vw,330px);margin:40px 0 6px auto}
   .hero-name .row{font-size:clamp(3.2rem,16.5vw,6rem)}
@@ -429,49 +425,30 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .huge{white-space:normal}
 }
 @media(max-width:520px){
-  .nav-in{padding:11px 14px;gap:10px}
-  .logo{font-size:.84rem;white-space:nowrap}
-  .nav-links{gap:13px}
-  .nav-links a{font-size:.64rem;letter-spacing:.06em}
   .hero-top span:nth-child(2){display:none}
   .stats{grid-template-columns:1fr 1fr;gap:0}
   .res-row{grid-template-columns:1fr}
   .res-role{text-align:left}
   .scroll-hint{display:none}
 }
-@media(max-width:380px){
-  .logo{font-size:.78rem}
-  .nav-links{gap:11px}
-  .nav-links a{font-size:.6rem}
-  .nav-links a:nth-child(1){display:none}
-}
 /* ---------- mobile: acabamento ---------- */
 @media(max-width:820px){
   :root{--pad:20px}
   section[id],header[id]{scroll-margin-top:72px}
-  /* barra superior fina e translúcida: nome à esquerda, seção atual e hambúrguer à direita.
-     Encolhe e ganha fundo azul-marinho ao rolar (html.nav-scrolled, via JS). */
-  nav{mix-blend-mode:normal;color:#fff}
-  .nav-in{margin:0;padding:0 20px;height:68px;gap:10px;background:rgba(7,13,28,.38);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.14);transition:height .35s cubic-bezier(.65,0,.35,1),background .35s,box-shadow .35s,border-color .35s}
-  html.nav-scrolled .nav-in{height:54px;background:rgba(8,18,42,.82);box-shadow:0 12px 32px rgba(4,10,26,.35)}
-  html.menu-open .nav-in{height:64px;background:transparent;border-bottom-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .logo{display:flex;align-items:center;font-size:.98rem;white-space:nowrap;min-width:0;transition:font-size .35s}
-  html.nav-scrolled .logo{font-size:.9rem}
-  .logo small{display:none}
-  .logo i{color:var(--blue2)}
+  /* sem barra: só a assinatura à esquerda e a palavra "menu" sublinhada à direita,
+     flutuando sobre o conteúdo; a cor acompanha o fundo da seção (JS). */
+  .nav-in{padding:18px 20px;align-items:center}
+  .logo{font-size:1.32rem}
   .nav-links{display:none}
-  .nav-current{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:.64rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.07)}
-  .nav-current::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--blue2)}
-  .menu-btn{display:grid;place-items:center;width:48px;height:48px;margin-right:-12px;color:#fff;flex:none}
-  .burger{display:block;width:26px}
-  .burger i{display:block;height:2px;background:#fff;border-radius:2px;transition:transform .45s cubic-bezier(.65,0,.35,1),background .3s}
-  .burger i+i{margin-top:8px}
-  html.menu-open .burger i:first-child{transform:translateY(5px) rotate(45deg)}
-  html.menu-open .burger i:last-child{transform:translateY(-5px) rotate(-45deg)}
+  .menu-btn{display:flex;align-items:center;min-height:48px;margin:-12px -4px -12px 0;padding:0 4px;color:inherit}
+  .menu-word{font-size:1.02rem;font-weight:650;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
   .hero{min-height:auto}
   .hero-main{padding:100px var(--pad) 0}
   .hero-top{margin-bottom:16px;font-size:.68rem}
-  .hero-name .row{font-size:15.4vw}
+  /* EDUARDO em Archivo expandida (wdth 118) mede ~6,12em de largura:
+     o tamanho é limitado pela largura útil (100vw - 40px de respiro)
+     para a palavra inteira caber numa linha só, sem quebrar o "O". */
+  .hero-name .row{font-size:min(15.4vw,calc((100vw - 40px)/6.5))}
   .hero-name .surname{font-size:2rem;right:3vw;bottom:-.44em}
   .hero-photo{width:min(58vw,240px);margin:28px 4px 0 auto}
   .hero-photo .frame{aspect-ratio:3/3.55}
@@ -543,52 +520,47 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .contact-photo{max-width:340px}
   .contact-photo .frame{aspect-ratio:3/3.5}
   footer{padding:30px 20px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .foot-big{font-size:7.4vw;margin:18px 0 20px}
+  .foot-big{font-size:min(7.4vw,calc((100vw - 40px)/12.5));margin:18px 0 20px}
   .foot-in{flex-direction:column;align-items:center;text-align:center;gap:12px}
   .foot-in a{padding:12px 24px}
 }
-/* ---------- mobile: painel azul-marinho de tela cheia ---------- */
+/* ---------- mobile: índice em papel, como a página de um caderno ---------- */
 @media(max-width:820px){
   html.menu-open,html.menu-open body{overflow:hidden}
-  .mobile-menu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:90;background:linear-gradient(165deg,#0e2653 0%,#0a1e42 52%,#050f24 100%);color:#fff;padding:92px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1),visibility 0s linear .65s}
-  html.menu-open .mobile-menu{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1)}
-  .mm-ghost{position:absolute;right:.04em;bottom:172px;font-size:5.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(61,148,255,.35);transform:rotate(-6deg);pointer-events:none}
-  .mm-kicker{position:relative;margin:0 0 22px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9fc4ff}
-  .mm-links{position:relative;border-top:2px solid rgba(255,255,255,.85)}
-  .mm-links a{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;padding:15px 4px;border-bottom:1px solid rgba(255,255,255,.38);opacity:0;transform:translateY(34px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,1,.36,1),background .25s}
+  .mobile-menu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:90;background:var(--paper);color:var(--ink);padding:96px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
+  html.menu-open .mobile-menu{visibility:visible;opacity:1;transition:opacity .35s ease}
+  .mm-title{margin:0 0 10px;font-size:1.5rem;color:var(--blue)}
+  .mm-links{border-top:2px solid var(--ink)}
+  .mm-links a{display:block;text-decoration:none;color:var(--ink);padding:17px 2px 15px;border-bottom:1px solid var(--line-l);opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .5s cubic-bezier(.22,1,.36,1)}
   html.menu-open .mm-links a{opacity:1;transform:none}
-  html.menu-open .mm-links a:nth-child(1){transition-delay:.16s,.16s,0s}
-  html.menu-open .mm-links a:nth-child(2){transition-delay:.24s,.24s,0s}
-  html.menu-open .mm-links a:nth-child(3){transition-delay:.32s,.32s,0s}
-  html.menu-open .mm-links a:nth-child(4){transition-delay:.4s,.4s,0s}
-  html.menu-open .mm-links a:nth-child(5){transition-delay:.48s,.48s,0s}
-  html.menu-open .mm-links a:nth-child(6){transition-delay:.56s,.56s,0s}
-  .mm-links a:active{background:rgba(255,255,255,.14)}
-  .mm-no{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--blue2)}
-  .mm-label{font-size:clamp(1.8rem,8.8vw,2.6rem);line-height:.95;white-space:nowrap}
-  .mm-label .serif-i{color:#9fc4ff;font-size:.82em}
-  .mm-arr{margin-left:auto;flex:none;font-size:1.5rem;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
-  .mm-links a.active .mm-label{color:transparent;-webkit-text-stroke:2px #fff}
-  .mm-links a.active .mm-label .serif-i{color:#9fc4ff;-webkit-text-stroke:0}
-  .mm-links a.active .mm-arr{opacity:1;transform:none}
-  .mm-foot{position:relative;margin-top:auto;padding-top:28px;opacity:0;transform:translateY(20px);transition:opacity .5s ease .62s,transform .55s cubic-bezier(.22,1,.36,1) .62s}
-  html.menu-open .mm-foot{opacity:1;transform:none}
-  .mm-socials{display:flex;flex-wrap:wrap;gap:10px 22px}
-  .mm-socials a{color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
-  .mm-place{margin:14px 0 0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#9fc4ff}
+  html.menu-open .mm-links a:nth-child(1){transition-delay:.06s}
+  html.menu-open .mm-links a:nth-child(2){transition-delay:.12s}
+  html.menu-open .mm-links a:nth-child(3){transition-delay:.18s}
+  html.menu-open .mm-links a:nth-child(4){transition-delay:.24s}
+  html.menu-open .mm-links a:nth-child(5){transition-delay:.3s}
+  html.menu-open .mm-links a:nth-child(6){transition-delay:.36s}
+  .mm-links a:active{background:#fff}
+  .mm-label{display:block;font-size:1.72rem;font-weight:750;letter-spacing:-.015em;line-height:1.08}
+  .mm-desc{display:block;margin-top:4px;font-size:.95rem;color:var(--grey)}
+  .mm-here{display:none;margin-top:6px;font-size:.86rem;font-weight:650;color:var(--blue)}
+  .mm-links a.active .mm-label{color:var(--blue)}
+  .mm-links a.active .mm-here{display:block}
+  .mm-foot{margin-top:auto;padding-top:30px;opacity:0;transition:opacity .45s ease .42s}
+  html.menu-open .mm-foot{opacity:1}
+  .mm-socials{display:flex;flex-wrap:wrap;gap:6px 24px}
+  .mm-socials a{color:var(--ink);font-size:1rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+  .mm-place{margin:12px 0 0;font-size:.95rem;color:var(--grey)}
 }
 @media(max-width:380px){
-  .nav-current{display:none}
-  .logo{font-size:.9rem}
-  html.nav-scrolled .logo{font-size:.86rem}
-  .menu-btn{margin-left:auto}
+  .logo{font-size:1.22rem}
+  .mm-label{font-size:1.55rem}
 }
 @media(prefers-reduced-motion:reduce){
   .grain{display:none}
   html{scroll-behavior:auto}
   .mq-track,.badge-rot svg,.scroll-hint .wire{animation:none!important}
   .acc-panel,.res-row::before,.fact,.contact-list a{transition:none}
-  .mobile-menu,.mm-links a,.mm-foot,.burger i,.nav-in{transition:none!important}
+  .mobile-menu,.mm-links a,.mm-foot,#site-nav{transition:none!important}
   .about-stack .img-top{clip-path:inset(0 0 0 0)}
   .tl-line i{transform:scaleY(1)}
 }
@@ -825,16 +797,6 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   var fine = window.matchMedia("(pointer: fine)").matches;
   var isMobile = window.matchMedia("(max-width: 820px)").matches;
 
-  /* relógio de Ouro Branco */
-  var clock = document.getElementById("clock");
-  function tick(){
-    try{
-      var t = new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Fortaleza"}).format(new Date());
-      clock.innerHTML = "OURO BRANCO <b>" + t + "</b>";
-    }catch(e){}
-  }
-  if(clock){ tick(); setInterval(tick, 30000); }
-
   /* marquee: duplica o conteúdo para o loop infinito */
   document.querySelectorAll("[data-mq]").forEach(function(track){
     var first = track.children[0];
@@ -848,7 +810,7 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   var yearEl = document.getElementById("year");
   if(yearEl){ yearEl.textContent = new Date().getFullYear(); }
 
-  /* menu mobile: barra translúcida que encolhe + painel azul-marinho de tela cheia */
+  /* menu mobile: a palavra "menu" vira "fechar" e abre o índice em papel */
   var menuBtn = document.getElementById("menu-btn");
   var mobileMenu = document.getElementById("mobile-menu");
   function setMenu(open, refocus){
@@ -856,6 +818,8 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
     if(menuBtn){
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "Fechar o menu de navegação" : "Abrir o menu de navegação");
+      var word = menuBtn.querySelector(".menu-word");
+      if(word) word.textContent = open ? "fechar" : "menu";
     }
     if(mobileMenu) mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
     /* lenis é declarado mais abaixo; depois da inicialização, pausa/retoma a rolagem suave */
@@ -884,21 +848,35 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
     }, { passive: true });
   }
 
-  /* barra mobile encolhe ao rolar */
+  /* a assinatura e os links mudam de cor conforme o fundo que passa por baixo deles:
+     texto branco sobre fundo escuro, texto escuro sobre fundo claro */
+  var siteNav = document.getElementById("site-nav");
+  var lightIds = { conteudo:true, sobre:true, pesquisa:true, contato:true };
+  var themeBlocks = Array.prototype.slice.call(document.querySelectorAll("header, section, .marquee, footer"));
+  function blockIsLight(el){
+    if(el.id && lightIds[el.id]) return true;
+    return el.classList && el.classList.contains("light");
+  }
   function onNavScroll(){
-    document.documentElement.classList.toggle("nav-scrolled", window.scrollY > 28);
+    if(!siteNav) return;
+    var y = 30, light = false;
+    for(var i = 0; i < themeBlocks.length; i++){
+      var r = themeBlocks[i].getBoundingClientRect();
+      if(r.top <= y) light = blockIsLight(themeBlocks[i]);
+      else break;
+    }
+    siteNav.classList.toggle("nav-light", light);
   }
   window.addEventListener("scroll", onNavScroll, { passive: true });
+  window.addEventListener("resize", onNavScroll, { passive: true });
   onNavScroll();
 
   /* menu marca a seção que está na tela */
-  /* e o título da seção atual fica fixo na barra mobile */
   var spyLinks = {};
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){
     spyLinks[a.getAttribute("href").slice(1)] = a;
   });
-  var sectionNos = { inicio:"00 · Início", conteudo:"01 · Manifesto", sobre:"02 · Sobre", projetos:"03 · Projetos", pesquisa:"04 · Pesquisa", habilidades:"05 · Competências", trajetoria:"06 · Trajetória", contato:"07 · Contato" };
-  var navCurrent = document.getElementById("nav-current");
+  var sectionIds = ["inicio","conteudo","sobre","projetos","pesquisa","habilidades","trajetoria","contato"];
   if("IntersectionObserver" in window){
     var spy = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -909,10 +887,9 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
         document.querySelectorAll('.mm-links a[href^="#"]').forEach(function(a){
           a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
         });
-        if(navCurrent && sectionNos[en.target.id]) navCurrent.textContent = sectionNos[en.target.id];
       });
     }, { rootMargin: "-38% 0px -55% 0px" });
-    Object.keys(sectionNos).forEach(function(id){
+    sectionIds.forEach(function(id){
       var el = document.getElementById(id);
       if(el) spy.observe(el);
     });
