@@ -66,6 +66,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference;co
 .nav-links a:hover{opacity:1}
 #clock{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.1em;opacity:.75;white-space:nowrap}
 #clock b{color:var(--blue2);font-weight:700}
+.logo-stamp,.nav-current,.menu-btn,.mobile-menu{display:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;background:var(--ink);overflow:hidden;display:flex;flex-direction:column}
@@ -165,13 +166,37 @@ section{position:relative}
 
 <nav aria-label="Navegação principal">
   <div class="nav-in">
-    <a class="logo" href="#inicio">Eduardo Vinícius<i>.</i><small>Desenvolvedor de sistemas</small></a>
+    <a class="logo" href="#inicio"><span class="logo-stamp" aria-hidden="true">EV</span><span class="logo-name">Eduardo Vinícius<i>.</i><small>Desenvolvedor de sistemas</small></span></a>
     <div class="nav-links">
       <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#pesquisa">Pesquisa</a><a href="#contato">Contato</a>
       <span id="clock" aria-label="Hora atual em Ouro Branco, Rio Grande do Norte">OURO BRANCO <b>--:--</b></span>
     </div>
+    <span class="nav-current mono" id="nav-current" aria-hidden="true">( 00 )</span>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir o índice de navegação">
+      <span class="menu-btn-label" id="menu-btn-label">Índice</span>
+      <span class="menu-plus" aria-hidden="true">+</span>
+    </button>
   </div>
 </nav>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <span class="mm-ghost serif-i" aria-hidden="true">índice</span>
+  <p class="mm-kicker mono">( Índice ) — para onde você quer ir?</p>
+  <nav class="mm-links" aria-label="Índice de seções">
+    <a href="#sobre"><span class="mm-no mono">( 02 )</span><span class="mm-label display">Sobre <span class="serif-i">mim</span></span><span class="mm-arr" aria-hidden="true">→</span></a>
+    <a href="#projetos"><span class="mm-no mono">( 03 )</span><span class="mm-label display">Projetos <span class="serif-i">reais</span></span><span class="mm-arr" aria-hidden="true">→</span></a>
+    <a href="#pesquisa"><span class="mm-no mono">( 04 )</span><span class="mm-label display">Pesquisa</span><span class="mm-arr" aria-hidden="true">→</span></a>
+    <a href="#contato"><span class="mm-no mono">( 07 )</span><span class="mm-label display">Contato</span><span class="mm-arr" aria-hidden="true">→</span></a>
+  </nav>
+  <div class="mm-foot">
+    <div class="mm-socials mono">
+      <a href="https://github.com/dudupys" target="_blank" rel="noopener">GitHub @dudupys ↗</a>
+      <a href="https://www.linkedin.com/in/eduardo-vin%C3%ADcius-344269361/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/eduardoviinicius/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <p class="mm-place mono">Ouro Branco — RN, Brasil</p>
+  </div>
+</div>
 
 <header class="hero" id="inicio">
   <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -421,10 +446,20 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
 @media(max-width:820px){
   :root{--pad:20px}
   section[id],header[id]{scroll-margin-top:88px}
-  nav{mix-blend-mode:normal}
-  .nav-in{margin:10px 12px 0;padding:12px 16px;background:rgba(10,10,12,.8);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  /* cabeçalho editorial: faixa de papel com corte diagonal, sem cápsula */
+  nav{mix-blend-mode:normal;color:var(--ink);filter:drop-shadow(0 10px 22px rgba(0,0,0,.22))}
+  .nav-in{margin:0;padding:0 14px;height:62px;gap:8px;background:var(--paper);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 34px) 100%,0 100%);border-bottom:2px solid var(--ink)}
+  .logo{display:flex;align-items:center;gap:8px;font-size:.86rem;white-space:nowrap;min-width:0}
   .logo small{display:none}
-  .nav-links a{padding:10px 2px}
+  .logo i{color:var(--blue)}
+  .logo-stamp{display:grid;place-items:center;width:34px;height:34px;flex:none;background:var(--blue);color:#fff;font-weight:900;font-stretch:118%;font-variation-settings:"wdth" 118;font-size:.84rem;letter-spacing:-.02em;transform:rotate(-5deg);transition:transform .45s cubic-bezier(.65,0,.35,1)}
+  html.menu-open .logo-stamp{transform:rotate(5deg) scale(1.06)}
+  .nav-links{display:none}
+  .nav-current{display:block;margin-left:auto;font-size:.68rem;font-weight:700;letter-spacing:.1em;color:var(--blue);white-space:nowrap}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 0 6px 4px;color:var(--ink);flex:none}
+  .menu-btn-label{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .menu-plus{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--ink);color:#fff;font-size:1.4rem;font-weight:300;line-height:1;transition:transform .5s cubic-bezier(.65,0,.35,1),background .3s}
+  html.menu-open .menu-plus{transform:rotate(135deg);background:var(--blue)}
   .hero{min-height:auto}
   .hero-main{padding:96px var(--pad) 0}
   .hero-top{margin-bottom:16px;font-size:.68rem}
@@ -504,16 +539,50 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .foot-in{flex-direction:column;align-items:center;text-align:center;gap:12px}
   .foot-in a{padding:12px 24px}
 }
+/* ---------- mobile: índice de tela cheia ---------- */
+@media(max-width:820px){
+  html.menu-open,html.menu-open body{overflow:hidden}
+  .mobile-menu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:90;background:var(--blue);color:#fff;padding:96px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:hidden;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1),visibility 0s linear .65s}
+  html.menu-open .mobile-menu{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1)}
+  .mm-ghost{position:absolute;right:-.12em;bottom:168px;font-size:7.2rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);transform:rotate(-6deg);pointer-events:none}
+  .mm-kicker{position:relative;margin:0 0 22px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#cfe5ff}
+  .mm-links{position:relative;border-top:2px solid rgba(255,255,255,.85)}
+  .mm-links a{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;padding:20px 4px;border-bottom:1px solid rgba(255,255,255,.38);opacity:0;transform:translateY(34px);transition:opacity .5s ease,transform .55s cubic-bezier(.22,1,.36,1),background .25s}
+  html.menu-open .mm-links a{opacity:1;transform:none}
+  html.menu-open .mm-links a:nth-child(1){transition-delay:.16s,.16s,0s}
+  html.menu-open .mm-links a:nth-child(2){transition-delay:.24s,.24s,0s}
+  html.menu-open .mm-links a:nth-child(3){transition-delay:.32s,.32s,0s}
+  html.menu-open .mm-links a:nth-child(4){transition-delay:.4s,.4s,0s}
+  .mm-links a:active{background:rgba(255,255,255,.14)}
+  .mm-no{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:#cfe5ff}
+  .mm-label{font-size:clamp(2.35rem,11.5vw,3.2rem);line-height:.95}
+  .mm-label .serif-i{color:#cfe5ff;font-size:.82em}
+  .mm-arr{margin-left:auto;flex:none;font-size:1.5rem;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+  .mm-links a.active .mm-label{color:transparent;-webkit-text-stroke:2px #fff}
+  .mm-links a.active .mm-label .serif-i{color:#cfe5ff;-webkit-text-stroke:0}
+  .mm-links a.active .mm-arr{opacity:1;transform:none}
+  .mm-foot{position:relative;margin-top:auto;padding-top:28px;opacity:0;transform:translateY(20px);transition:opacity .5s ease .48s,transform .55s cubic-bezier(.22,1,.36,1) .48s}
+  html.menu-open .mm-foot{opacity:1;transform:none}
+  .mm-socials{display:flex;flex-wrap:wrap;gap:10px 22px}
+  .mm-socials a{color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+  .mm-place{margin:14px 0 0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#cfe5ff}
+}
+@media(max-width:380px){
+  .nav-current{display:none}
+  .logo{font-size:.82rem}
+  .menu-btn{margin-left:auto}
+}
 @media(prefers-reduced-motion:reduce){
   .grain{display:none}
   html{scroll-behavior:auto}
   .mq-track,.badge-rot svg,.scroll-hint .wire{animation:none!important}
   .acc-panel,.res-row::before,.fact,.contact-list a{transition:none}
+  .mobile-menu,.mm-links a,.mm-foot,.menu-plus,.logo-stamp{transition:none!important}
   .about-stack .img-top{clip-path:inset(0 0 0 0)}
   .tl-line i{transform:scaleY(1)}
 }
 @media print{
-  nav,#progress,#cursor,.marquee,.scroll-hint,.cta-row{display:none!important}
+  nav,#progress,#cursor,.marquee,.scroll-hint,.cta-row,.mobile-menu{display:none!important}
   .hero{min-height:auto}.card{position:static;min-height:auto;box-shadow:none}
   section{break-inside:avoid}
 }
@@ -764,11 +833,51 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   var yearEl = document.getElementById("year");
   if(yearEl){ yearEl.textContent = new Date().getFullYear(); }
 
+  /* índice mobile de tela cheia (substitui a antiga cápsula escura) */
+  var menuBtn = document.getElementById("menu-btn");
+  var mobileMenu = document.getElementById("mobile-menu");
+  var menuLabel = document.getElementById("menu-btn-label");
+  function setMenu(open, refocus){
+    document.documentElement.classList.toggle("menu-open", open);
+    if(menuBtn){
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Fechar o índice de navegação" : "Abrir o índice de navegação");
+    }
+    if(menuLabel) menuLabel.textContent = open ? "Fechar" : "Índice";
+    if(mobileMenu) mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    /* lenis é declarado mais abaixo; depois da inicialização, pausa/retoma a rolagem suave */
+    if(typeof lenis !== "undefined" && lenis){ if(open){ lenis.stop(); } else { lenis.start(); } }
+    if(!open && refocus && menuBtn) menuBtn.focus();
+  }
+  function menuIsOpen(){ return document.documentElement.classList.contains("menu-open"); }
+  if(menuBtn && mobileMenu){
+    menuBtn.addEventListener("click", function(){ setMenu(!menuIsOpen(), false); });
+    mobileMenu.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click", function(){ setMenu(false, false); });
+    });
+    var logoLink = document.querySelector(".logo");
+    if(logoLink) logoLink.addEventListener("click", function(){ if(menuIsOpen()) setMenu(false, false); });
+    document.addEventListener("keydown", function(ev){
+      if(!menuIsOpen()) return;
+      if(ev.key === "Escape"){ setMenu(false, true); return; }
+      if(ev.key !== "Tab") return;
+      var focusables = [logoLink, menuBtn].concat(Array.prototype.slice.call(mobileMenu.querySelectorAll("a[href]"))).filter(Boolean);
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if(ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+      else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+    });
+    window.addEventListener("resize", function(){
+      if(window.innerWidth > 820 && menuIsOpen()) setMenu(false, false);
+    }, { passive: true });
+  }
+
   /* menu marca a seção que está na tela */
   var spyLinks = {};
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){
     spyLinks[a.getAttribute("href").slice(1)] = a;
   });
+  var sectionNos = { inicio:"( 00 )", conteudo:"( 01 )", sobre:"( 02 )", projetos:"( 03 )", pesquisa:"( 04 )", habilidades:"( 05 )", trajetoria:"( 06 )", contato:"( 07 )" };
+  var navCurrent = document.getElementById("nav-current");
   if("IntersectionObserver" in window){
     var spy = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -776,9 +885,13 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
         Object.keys(spyLinks).forEach(function(k){ spyLinks[k].classList.remove("active"); });
         var link = spyLinks[en.target.id];
         if(link) link.classList.add("active");
+        document.querySelectorAll('.mm-links a[href^="#"]').forEach(function(a){
+          a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+        });
+        if(navCurrent && sectionNos[en.target.id]) navCurrent.textContent = sectionNos[en.target.id];
       });
     }, { rootMargin: "-38% 0px -55% 0px" });
-    ["sobre","projetos","pesquisa","contato"].forEach(function(id){
+    Object.keys(sectionNos).forEach(function(id){
       var el = document.getElementById(id);
       if(el) spy.observe(el);
     });
