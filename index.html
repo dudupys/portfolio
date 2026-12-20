@@ -150,17 +150,28 @@ section{position:relative}
 .huge .serif-i{color:var(--blue);font-size:.82em}
 .head-wrap{overflow:hidden;padding-bottom:.1em;margin-bottom:clamp(34px,6vh,64px)}
 
-/* ---------- manifesto ---------- */
-.manifesto{background:var(--paper);color:var(--ink)}
-.mani-txt{font-size:clamp(1.7rem,4.4vw,3.6rem);font-weight:750;font-stretch:108%;font-variation-settings:"wdth" 108;line-height:1.18;letter-spacing:-.015em;max-width:19em;margin:0}
-.mani-txt .hl{color:var(--blue)}
-.mani-txt .serif-i{font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(54px,9vh,96px);border-top:2px solid var(--ink)}
-.stat{padding:26px 22px 6px 0;border-right:1px solid var(--line-l)}
-.stat:last-child{border-right:none}
-.stat .num{font-size:clamp(2.6rem,6vw,5rem);font-weight:850;font-stretch:118%;font-variation-settings:"wdth" 118;line-height:1;letter-spacing:-.02em}
-.stat .num i{color:var(--blue);font-style:normal}
-.stat .lbl{color:var(--grey);font-size:.92rem;margin-top:10px;max-width:19em;line-height:1.5}
+/* ---------- verbete + ficha técnica ---------- */
+.verbete{background:var(--paper);color:var(--ink)}
+.verbete-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:clamp(40px,6vw,96px);align-items:start;border-top:2px solid var(--ink);padding-top:clamp(34px,5vh,52px)}
+.verbete-head{margin:0;line-height:1.05}
+.verbete-name{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2.1rem,4.6vw,3.9rem);letter-spacing:-.01em}
+.verbete-name .surname-v{color:var(--blue)}
+.verbete-class{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-left:16px;white-space:nowrap}
+.verbete-def{margin:30px 0 0;max-width:34em;font-size:clamp(1.18rem,2vw,1.45rem);font-weight:550;line-height:1.55;color:#26282e}
+.verbete-def + .verbete-def{margin-top:18px}
+.verbete-def strong{color:var(--ink)}
+.verbete-def .sense-no{color:var(--blue);font-weight:850;margin-right:.35em}
+.verbete-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.verbete-links a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:750;font-size:.98rem;transition:background .25s,color .25s,border-color .25s}
+.verbete-links a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.ficha{border-left:1px solid var(--line-l);padding-left:clamp(28px,3.5vw,52px)}
+.ficha-title{margin:8px 0 14px;font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.ficha dl{margin:0;border-top:2px solid var(--ink)}
+.ficha-row{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:16px 2px;border-bottom:1px solid var(--line-l);transition:background .25s,padding-left .25s}
+.ficha-row:hover{background:#fff;padding-left:12px}
+.ficha-row dt{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.ficha-row dd{margin:0;font-weight:750;font-size:1rem;line-height:1.45}
+.ficha-row dd span{display:block;color:var(--grey);font-weight:500;font-size:.9rem;margin-top:2px}
 
 /* ---------- sobre ---------- */
 .sobre{background:var(--paper);color:var(--ink);padding-top:0}
@@ -174,12 +185,6 @@ section{position:relative}
 .about-txt .opening .serif-i{color:var(--blue);font-size:1.12em}
 .about-txt p{color:#3c3f45;font-size:1.06rem;margin:0 0 20px;max-width:36em}
 .about-txt p strong{color:var(--ink)}
-.facts{margin:44px 0 0;border-top:2px solid var(--ink)}
-.fact{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line-l);transition:background .25s,padding-left .25s}
-.fact:hover{background:#fff;padding-left:16px}
-.fact dt{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);padding-top:5px}
-.fact dd{margin:0;font-weight:750;font-size:1.05rem}
-.fact dd span{display:block;color:var(--grey);font-weight:500;font-size:.93rem;margin-top:2px}
 
 /* ---------- bonequinhos sentados na borda de cada foto ----------
    Mesmo traço do boneco desenhado pelo Eduardo (o que fica ao lado do nome):
@@ -479,14 +484,29 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
   </div>
 </header>
 
-<section class="manifesto sec-pad" id="conteudo" aria-label="Manifesto">
-  <div class="sec-label"><span class="no">( 01 )</span> Manifesto</div>
-  <p class="mani-txt" id="mani">Não faço tela bonita por fazer. Cada sistema que entrego nasce de um <span class="hl">problema concreto</span> — gerir os Centros de Aprendizagem, estudar para o ENEM, preservar a <span class="serif-i">memória do Seridó</span> — e termina em produto que as pessoas usam de verdade.</p>
-  <div class="stats">
-    <div class="stat" data-reveal><div class="num"><span data-count="4">4</span> <i>anos</i></div><div class="lbl">de formação no IFRN, do primeiro código ao último dia de aula, em dezembro de 2026</div></div>
-    <div class="stat" data-reveal><div class="num"><span data-count="13">13</span> <i>telas</i></div><div class="lbl">na plataforma KOZMO, do onboarding ao simulador de redação, como bolsista de pesquisa</div></div>
-    <div class="stat" data-reveal><div class="num"><span data-count="4">4</span></div><div class="lbl">projetos de pesquisa e extensão em execução simultânea em 2026</div></div>
-    <div class="stat" data-reveal><div class="num"><span data-count="9">9</span></div><div class="lbl">repositórios públicos no GitHub, de sistemas web a automação e visão computacional</div></div>
+<section class="verbete sec-pad" id="conteudo" aria-labelledby="verbete-t">
+  <div class="sec-label"><span class="no">( 01 )</span> Verbete</div>
+  <div class="verbete-grid">
+    <div>
+      <h2 class="verbete-head" id="verbete-t" data-reveal><span class="verbete-name"><span class="surname-v">Medeiros,</span> Eduardo Vinícius da Silva</span> <span class="verbete-class">subst. próprio</span></h2>
+      <p class="verbete-def" data-reveal><span class="sense-no">1.</span> Desenvolvedor de sistemas formado em <strong>Informática para Internet</strong> pelo Instituto Federal do Rio Grande do Norte. Trabalha com desenvolvimento web full-stack, do front-end em <strong>React e TypeScript</strong> ao back-end em <strong>Python com FastAPI e Flask</strong>.</p>
+      <p class="verbete-def" data-reveal><span class="sense-no">2.</span> Bolsista e voluntário em projetos de pesquisa e extensão voltados à <strong>tecnologia educacional</strong> e à memória cultural do Rio Grande do Norte.</p>
+      <div class="verbete-links" data-reveal>
+        <a href="https://lattes.cnpq.br/4969394042528977" target="_blank" rel="noopener" data-cursor="ABRIR">Currículo Lattes ↗</a>
+        <a href="https://github.com/dudupys" target="_blank" rel="noopener" data-cursor="ABRIR">GitHub @dudupys ↗</a>
+      </div>
+    </div>
+    <aside class="ficha" aria-labelledby="ficha-t">
+      <h3 class="ficha-title" id="ficha-t" data-reveal>Ficha técnica</h3>
+      <dl>
+        <div class="ficha-row" data-reveal><dt>Formação</dt><dd>Informática para Internet — IFRN<span>Concluída em dezembro de 2026, após quatro anos</span></dd></div>
+        <div class="ficha-row" data-reveal><dt>Área</dt><dd>Desenvolvimento web full-stack<span>Tecnologia educacional</span></dd></div>
+        <div class="ficha-row" data-reveal><dt>Ferramentas</dt><dd>React · TypeScript · Python<span>FastAPI · Flask · SQL</span></dd></div>
+        <div class="ficha-row" data-reveal><dt>Pesquisa</dt><dd>4 projetos em 2026<span>Bolsista no KOZMO; voluntário no MATEC, ORI indígena e ORI-Seridó</span></dd></div>
+        <div class="ficha-row" data-reveal><dt>Interesses</dt><dd>Automação, IA e visão computacional</dd></div>
+        <div class="ficha-row" data-reveal><dt>Base</dt><dd>Ouro Branco, Rio Grande do Norte<span>Atuação remota para todo o Brasil</span></dd></div>
+      </dl>
+    </aside>
   </div>
 </section>
 
@@ -504,17 +524,9 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
     </div>
     <div class="about-txt">
       <p class="opening" data-reveal>“O melhor jeito de prever o futuro é <span class="serif-i">implementá-lo</span>.”</p>
-      <p data-reveal>Sou desenvolvedor de sistemas em formação pelo <strong>Instituto Federal do Rio Grande do Norte</strong>, com interesse em <strong>automação, inteligência artificial e desenvolvimento de software</strong> — e uma atenção especial à tecnologia educacional, área em que concentro meus projetos de pesquisa e extensão.</p>
+      <p data-reveal>Sou desenvolvedor de sistemas formado pelo <strong>Instituto Federal do Rio Grande do Norte</strong>, com interesse em <strong>automação, inteligência artificial e desenvolvimento de software</strong> — e uma atenção especial à tecnologia educacional, área em que concentro meus projetos de pesquisa e extensão.</p>
       <p data-reveal>Nos meus repositórios, esse percurso aparece em camadas: comecei com páginas e jogos em Python, passei por sistemas completos em <strong>Flask com banco de dados</strong> — autenticação, CRUD, carrinho, empréstimos — e cheguei a aplicações modernas em <strong>React, TypeScript e FastAPI</strong>, integradas a serviços de IA e a sistemas institucionais como o SUAP.</p>
       <p data-reveal>Trabalho bem em equipe, documento o que construo e gosto de transformar problema concreto em produto utilizável: foi assim no sistema de Centros de Aprendizagem do IFRN, na plataforma de repertórios para o ENEM e nos projetos que preservam a memória africana e indígena do Seridó. É esse tipo de problema — real, com gente de verdade do outro lado da tela — que me move a programar.</p>
-      <dl class="facts">
-        <div class="fact" data-reveal><dt>Formação</dt><dd>Informática para Internet — IFRN<span>Quatro anos de formação técnica, concluídos em dezembro de 2026</span></dd></div>
-        <div class="fact" data-reveal><dt>Atuação</dt><dd>Desenvolvimento web full-stack<span>Front-end em React e TypeScript; back-end em Python com FastAPI e Flask</span></dd></div>
-        <div class="fact" data-reveal><dt>Código aberto</dt><dd>github.com/dudupys<span>Repositórios públicos com os projetos desta página</span></dd></div>
-        <div class="fact" data-reveal><dt>Pesquisa</dt><dd>Bolsista e voluntário em 4 projetos<span>KOZMO, MATEC, ORI indígena e ORI-Seridó, em 2026</span></dd></div>
-        <div class="fact" data-reveal><dt>Interesses</dt><dd>Automação, IA e tecnologia educacional<span>Além de visão computacional e produtos digitais</span></dd></div>
-        <div class="fact" data-reveal><dt>Base</dt><dd>Ouro Branco, Rio Grande do Norte<span>Atuação remota para todo o Brasil</span></dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -652,8 +664,6 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .hero-name .row{font-size:clamp(3.2rem,16.5vw,6rem)}
   .hero-name .surname{right:2vw;bottom:-.8em}
   .hero-bottom{margin-top:36px}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat{padding-right:14px}
   .about-grid{grid-template-columns:1fr}
   /* top:auto é essencial: sem ele o top:96px do sticky do desktop continua
      valendo no relative e empurra a foto 96px para baixo, por cima da
@@ -668,11 +678,9 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .tl-item{grid-template-columns:1fr;gap:8px;padding-left:38px}
   .tl-item::before{left:1px}
   .tl-when{text-align:left;padding:0}
-  .fact{grid-template-columns:1fr;gap:4px}
   .huge{white-space:normal}
 }
 @media(max-width:520px){
-  .stats{grid-template-columns:1fr 1fr;gap:0}
   .res-row{grid-template-columns:1fr}
   .res-role{text-align:left}
 }
@@ -710,17 +718,19 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .sec-pad{padding:68px var(--pad)}
   .huge{font-size:clamp(2.3rem,11.5vw,3.4rem);line-height:.96}
   .head-wrap{margin-bottom:36px}
-  .mani-txt{font-size:clamp(1.55rem,7.2vw,2.2rem)}
-  .stats{margin-top:48px}
-  .stat{padding:20px 14px 4px 0}
-  .stat .num{font-size:clamp(2.1rem,10vw,2.8rem)}
-  .stat .lbl{font-size:.88rem}
+  .verbete-grid{grid-template-columns:1fr;gap:44px;padding-top:30px}
+  .verbete-name{font-size:2.15rem}
+  .verbete-class{display:block;margin:12px 0 0}
+  .verbete-def{margin-top:24px;font-size:1.12rem}
+  .verbete-links{margin-top:30px}
+  .verbete-links a{flex:1;padding:12px 10px;font-size:.92rem;white-space:nowrap}
+  .ficha{border-left:none;padding-left:0}
+  .ficha-row{grid-template-columns:104px 1fr;gap:14px;padding:14px 2px}
+  .ficha-row:hover{background:transparent;padding-left:2px}
   .about-media{max-width:340px}
   .about-cap{font-size:.62rem;letter-spacing:.12em}
   .about-txt .opening{font-size:1.5rem}
   .about-txt p{font-size:1rem}
-  .fact{padding:16px 2px}
-  .fact:hover{background:transparent;padding-left:2px}
   .proj-intro{margin-bottom:36px;gap:16px}
   .proj-intro p{font-size:1rem}
   /* mobile: um projeto por tela, empilhando como no desktop.
@@ -811,7 +821,7 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .grain{display:none}
   html{scroll-behavior:auto}
   .mq-track{animation:none!important}
-  .acc-panel,.res-row::before,.fact,.contact-list a{transition:none}
+  .acc-panel,.res-row::before,.ficha-row,.contact-list a{transition:none}
   .mobile-menu,.mm-links a,.mm-foot,#site-nav{transition:none!important}
   .about-stack .img-top{clip-path:inset(0 0 0 0)}
   .tl-line i{transform:scaleY(1)}
@@ -1292,7 +1302,7 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   if(guide){
     var guidePoses = {
       inicio:    { pose: "pose-wave",   light: false },
-      conteudo:  { pose: "pose-think",  light: true },
+      conteudo:  { pose: "pose-book",   light: true },
       sobre:     { pose: "pose-proud",  light: true },
       projetos:  { pose: "pose-point",  light: false },
       pesquisa:  { pose: "pose-book",   light: true },
@@ -1408,7 +1418,7 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
         return { x: r.left + r.width / 2 - seatedW / 2, y: r.top + r.height / 2 - seatedW * 36 / 64 };
       }
       /* a cor segue o fundo atrás do próprio bonequinho, não o da seção:
-         branco sobre a foto e o hero, escuro sobre o papel do manifesto */
+         branco sobre a foto e o hero, escuro sobre o papel do verbete */
       function bgIsLightAt(y){
         var light = false;
         for(var i = 0; i < themeBlocks.length; i++){
@@ -1683,36 +1693,6 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   document.querySelectorAll("[data-parallax-img]").forEach(function(img){
     gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: "none",
       scrollTrigger: { trigger: img.closest("figure") || img, start: "top bottom", end: "bottom top", scrub: true } });
-  });
-
-  /* manifesto: palavra por palavra acende conforme rola */
-  var mani = document.getElementById("mani");
-  if(mani){
-    var nodes = Array.prototype.slice.call(mani.childNodes);
-    mani.innerHTML = "";
-    nodes.forEach(function(node){
-      if(node.nodeType === 3){
-        node.textContent.split(/(\s+)/).forEach(function(part){
-          if(!part) return;
-          if(/^\s+$/.test(part)){ mani.appendChild(document.createTextNode(" ")); }
-          else{ var s = document.createElement("span"); s.className = "w"; s.textContent = part; mani.appendChild(s); }
-        });
-      } else {
-        node.classList.add("w"); mani.appendChild(node);
-        mani.appendChild(document.createTextNode(" "));
-      }
-    });
-    gsap.fromTo("#mani .w", { opacity: 0.13 }, { opacity: 1, stagger: 0.06, ease: "none",
-      scrollTrigger: { trigger: mani, start: "top 78%", end: "bottom 42%", scrub: true } });
-  }
-
-  /* números contando */
-  document.querySelectorAll("[data-count]").forEach(function(el){
-    var end = parseInt(el.getAttribute("data-count"), 10);
-    var obj = { v: 0 };
-    gsap.to(obj, { v: end, duration: 1.6, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%", once: true },
-      onUpdate: function(){ el.textContent = Math.round(obj.v); } });
   });
 
   /* títulos gigantes atravessam a tela */
