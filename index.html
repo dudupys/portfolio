@@ -454,7 +454,7 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .stat{padding-right:14px}
   .about-grid{grid-template-columns:1fr}
   .about-media{position:relative;max-width:440px}
-  .card{min-height:0;top:calc(66px + var(--i)*6px)}
+  .card{position:relative;top:auto;min-height:0}
   .card h3{margin-top:56px}
   .acc-body{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
@@ -513,9 +513,11 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .fact:hover{background:transparent;padding-left:2px}
   .proj-intro{margin-bottom:36px;gap:16px}
   .proj-intro p{font-size:1rem}
-  .stack{gap:18px;padding-bottom:24px}
-  .card{padding:24px 20px 26px;border-radius:20px}
-  .card.no-stick{position:relative;top:auto}
+  /* no celular os cards NÃO empilham: nada de sticky cobrindo o anterior.
+     Cada projeto fica inteiro no fluxo da página, legível do começo ao fim
+     (título, descrição, tags e botão), e só sai da tela rolando normalmente. */
+  .stack{gap:20px;padding-bottom:8px}
+  .card{position:relative;top:auto;padding:24px 20px 26px;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.38)}
   .card .ghost-no{font-size:7.5rem;top:-.18em}
   .card-top{font-size:.66rem;letter-spacing:.14em}
   .card-top .badge{padding:5px 12px}
@@ -608,14 +610,14 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
 </style>
 
 <div class="marquee blue" aria-hidden="true"><div class="mq-track rev" data-mq>
-  <span>Projetos selecionados <i>—</i> código aberto <i>—</i> role, eles empilham <i>—</i> Projetos selecionados <i>—</i> código aberto <i>—</i>&nbsp;</span>
+  <span>Projetos selecionados <i>—</i> código aberto <i>—</i> role para ver <i>—</i> Projetos selecionados <i>—</i> código aberto <i>—</i>&nbsp;</span>
 </div></div>
 
 <section class="projetos sec-pad" id="projetos" aria-labelledby="projetos-t">
   <div class="sec-label"><span class="no">( 03 )</span> Projetos</div>
   <div class="head-wrap"><h2 class="huge display" id="projetos-t" data-move-x>Projetos <span class="serif-i">reais</span></h2></div>
   <div class="proj-intro">
-    <p>Meus repositórios no GitHub e projetos institucionais. Continue rolando: cada projeto cobre o anterior, como cartas na mesa. Nos cards com código público, o botão leva direto ao repositório.</p>
+    <p>Meus repositórios no GitHub e projetos institucionais, um de cada vez. Nos cards com código público, o botão leva direto ao repositório.</p>
     <span class="hint" aria-hidden="true"><span id="proj-counter">01</span> / 08 projetos ↓</span>
   </div>
 
@@ -994,21 +996,10 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
     });
   });
 
-  /* no celular, card mais alto que a tela não gruda na pilha
-     (senão o rodapé dele ficaria escondido atrás do próximo) */
-  var stackCardEls = document.querySelectorAll("#stack .card");
-  function fitCards(){
-    stackCardEls.forEach(function(card, i){
-      var sticks = !isMobile || (card.offsetHeight + 66 + (i + 1) * 6 <= window.innerHeight - 10);
-      card.classList.toggle("no-stick", !sticks);
-    });
-  }
-  fitCards();
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitCards); }
-  var fitTimer = null;
-  window.addEventListener("resize", function(){
-    clearTimeout(fitTimer); fitTimer = setTimeout(fitCards, 180);
-  }, { passive: true });
+  /* no celular os cards não grudam nem empilham (ver CSS): ficam no fluxo
+     normal da página, então nenhum some atrás do próximo ao rolar.
+     Sem medir altura nem alternar classe no resize — a barra de endereço
+     do navegador mudando de tamanho não faz mais card pular ou sumir. */
 
   var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
 
@@ -1137,21 +1128,25 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
       scrollTrigger: { trigger: ".about-stack", start: "top bottom", end: "bottom top", scrub: true } });
   });
 
-  /* projetos: cartão anterior encolhe e escurece sob o próximo */
+  /* projetos: só no computador o cartão anterior encolhe e escurece sob o
+     próximo (a pilha sticky). No celular nada encolhe, escurece ou é coberto:
+     o card permanece inteiro e legível até sair da tela pela rolagem. */
   var cards = gsap.utils.toArray("#stack .card");
   cards.forEach(function(card, i){
     if(i === cards.length - 1) return;
-    if(!card.classList.contains("no-stick")){
+    /* matchMedia: se a tela estreitar para o celular, o efeito é desfeito
+       (escala e escurecimento saem) em vez de ficar preso no card */
+    mm.add("(min-width: 821px)", function(){
       gsap.to(card, { scale: 0.92, filter: "brightness(0.5)", ease: "none",
         scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top top+=110", scrub: true } });
-    }
-    gsap.from(card.querySelector("h3"), { y: 60, opacity: 0, duration: 0.9, ease: "power3.out",
-      scrollTrigger: { trigger: card, start: "top 82%", once: true } });
+    });
+    gsap.from(card.querySelector("h3"), { y: isMobile ? 26 : 60, opacity: 0, duration: 0.9, ease: "power3.out",
+      scrollTrigger: { trigger: card, start: "top 88%", once: true } });
   });
   var last = cards[cards.length - 1];
   if(last){
-    gsap.from(last.querySelector("h3"), { y: 60, opacity: 0, duration: 0.9, ease: "power3.out",
-      scrollTrigger: { trigger: last, start: "top 82%", once: true } });
+    gsap.from(last.querySelector("h3"), { y: isMobile ? 26 : 60, opacity: 0, duration: 0.9, ease: "power3.out",
+      scrollTrigger: { trigger: last, start: "top 88%", once: true } });
   }
 
   /* trajetória: linha azul desenha e anos fantasmas flutuam */
