@@ -278,6 +278,7 @@ html.menu-open #stick-traveler{opacity:0!important}
    (#intro-actor), que acena para quem chegou, agacha e salta em arco
    até cair sentado em cima da foto enquanto a cortina sobe — o mesmo
    lugar de onde, ao rolar, ele pula para o canto e vira o guia.
+   Na cortina é só ele, grande, sem nome nem barra embaixo.
    Uma cor só, sem contorno nem sombra: branco puro sobre o fundo escuro. */
 .pre-figure{padding:6px;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to bottom,#000 46%,transparent 54%);-webkit-mask-size:100% 200%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:0 100%;mask-image:linear-gradient(to bottom,#000 46%,transparent 54%);mask-size:100% 200%;mask-repeat:no-repeat;mask-position:0 100%}
 @keyframes figure-draw{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0%;mask-position:0 0%}}
@@ -287,13 +288,7 @@ html.menu-open #stick-traveler{opacity:0!important}
 #preloader.pre-done{transform:translateY(-101%);pointer-events:none}
 @keyframes pre-failsafe{to{transform:translateY(-101%);visibility:hidden}}
 html.pre-lock,html.pre-lock body{overflow:hidden}
-.pre-in{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px}
-.pre-figure{height:98px;width:auto;filter:invert(1);animation:figure-draw .6s ease .03s both}
-.pre-name{margin:0;font-size:1.7rem;line-height:1;opacity:0;transform:translateY(8px);animation:pre-fade .55s ease .34s forwards}
-@keyframes pre-fade{to{opacity:1;transform:none}}
-.pre-line{display:block;width:124px;height:2px;background:rgba(255,255,255,.18);overflow:hidden;border-radius:99px}
-.pre-line i{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;animation:pre-line 1.15s cubic-bezier(.65,0,.35,1) .12s forwards}
-@keyframes pre-line{to{transform:scaleX(1)}}
+.pre-figure{height:min(176px,38svh);width:auto;filter:invert(1);animation:figure-draw .6s ease .03s both}
 /* o ator da abertura: cópia fixa do bonequinho (mesmo traço, mesmo pé de
    risquinho) com três poses — acenando, no ar e sentado — mais poeira do
    pouso e faíscas azuis de marcador, como as da gravata. Fica acima da
@@ -321,8 +316,7 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
   .about-doodle,.contact-doodle{width:34px}
   .about-doodle{left:20px;top:-19px}
   .contact-doodle{left:16px;top:-22px}
-  .pre-figure{height:86px}
-  .pre-name{font-size:1.5rem}
+  .pre-figure{height:min(156px,36svh)}
 }
 @media(prefers-reduced-motion:reduce){
   #preloader{display:none!important}
@@ -341,7 +335,7 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="preloader" aria-hidden="true"><div class="pre-in"><img class="pre-figure" src="data:image/png;base64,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" alt="" width="101" height="222"><p class="pre-name serif-i">eduardo medeiros</p><span class="pre-line"><i></i></span></div></div>
+<div id="preloader" aria-hidden="true"><img class="pre-figure" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGUAAADeCAYAAAAkcc55AAANOElEQVR4nO2de4xdRRnAf5au624LbrdUyjaVpqRExAi+KhBRCSCSSGxFsMVHhUY0RBIlKk1LE6XyaKD8UaBQASloQKhSlIdWErGWUCsFhUTEQtuIQKFAi7VFWrq9/vHd4569nr33fHNmzpzH/JLJvXv3nO98M9+Z98w3EAgEAoFAIBAIBALF4m2+FbDMKGB/y2/rgfEtv0fxbsR+GwM8BZziTLuUjPatgGWihF8CHIok/nTF/QPAKuA/wCZgYcI13cCeDDp2pKxG6UESLs6ngXcjCXthBtkzmp/7gV3AS8C/gHuavzs1SBUYBfwEeA4pilyGx4Ebm8/tjunQ4ypyZaQXmI97Y7SGBcDlwCHuo1guTgK+Q/4GiYdFwFTXES0DRwH34tcYrWE9cLTLSBedi/BvhKSw1GWki0welXmWsAX4oLPYeySpjB4P3In/RE8TbmjRfWzz8yCTxCgyi/Gf2GnDRuDEFv27UVLkYZZ+4H7gWIsyVyAV82igC0nIC7DfinoM+AIyKlAZJgHLsfP2/g5YCTwATE541tea/7sLeNTSMxvATVZSwjNdsc+rsZMwf2Pk5mpvwm+nAc8A24E3Mz57N3C8Mg0KySTgF2RLjEXA+cCEmFyTivYw4LKMujSAmQbPLhTTyJYAO5pyurDHZcCPMui0FphiUZ/cmUs2o7gcwd2VQa+zE+T1OdQ1M6Ni39eRvbhwyc2GOt3ZvH8UJWQb2Qyy27F+RwCvGui1l6GOZGnoBx4mey5Z3JRns05J4gQD3dZT8CIrTh9wK9kN0kCatC6JG3uRgX4THetnjdlkN8brwJPA+3CfSyKmG+h5ZE66ZcZ0sHEf0smMckd/rloLl3fQsTUs86CjES+jN8hGpCVUBDR6l2IsbAbwGrqIvYK0gopANKiZNjztR832xMv7fmAnukht5f/b+r5Xk1yELENKG4er/aiZjh70ueSe5r1dJA8o+uIFdPEoJJ8H/okuIt9oI89HJR9Hk1MKa5QZ6Cv3IuWMVq6kAkY5nmoZZQoWjeJrgGyM8voFwFvN7+o5b8d0I53X0vMZ0r9Vz3nSUYN2HqgtvnLKAYprxznTwh6DNoWVcny/gFjdUhKMYoe9NoUFo9jBajM3GMUOmjqyI8EoBSQYxQ4DNoUFo2RnPLKZqfTMIX1HaxvFWWXY+hJHf79IBca+TkY/9jVAfvPvWp7GolF87aM36QG/aF0LO1yBblnqckd6ZOZE9DmlqMtzNHHYRPEGVIethJ+MLkIPAofnqWxKNHF4zZOOqRmLPrfM8aJpMr3AVej0f9KLpgp60RvlNi+aJnMGev0v8KKpklvQRWorxSmTF6A3iu+1BKl5g/SR+jf5NYs7PWc7OoM8DhznSlmbDKBfCbIhQU4e2wyiZ3QBv2+jX1LYl4N+VrkBfTGwwIumsnfypyl1jIc3fSibhVPRR3Jj7P686pgu9EuJovCnnHS0QpSg16KP6LUxOa6Lr15kn72JQW6kxG5ATPatL8b97qiPAJcY6BaFUvsEm4msqNdG+l6HOk0D/mCgUwPZG/l1h7pZI75CPqnJqR1tjcI1DnQdT7b985VxALoK80Q4HzgzJsukARC9NKeT3TfMg01ZRV5um4oJwDfJlhg3Ie5EtExE6qhNGZ/fQPxbjo/JVr0gRXUt1ch4/0pgc/P7r4BHEq45Cdkv2Y2MKrwX+ARwYMZnL6f9to2OFNVZ9B/J5ucrXoxNRRJ6LDK59iYyKXUe8IEMz0jiXoYMErl4H4u4ECk9k5HKO2sxkme4kqH5nqJOWxvRF/vejXjG853YacKjVlOhwEQrRdbjP9HbhT1Iaw38b4rNhVFIk3Ih/hM/KZxDiYdQbGDas3YRtgJ3uI1ueTgV+B7+jPEyMAuZBwqrS1vw0QBYBcxr0aP0vXWbnIUsztuAe2O8SM7zIUXt0WuIPKt+36LMZYgr3LeA+4B/WJTdkSoYJeI64MPIgoZ9yA5kDfchPfDRiIPRl6xqp6DMRuliaG99K73A9Yi7kb3I+V09SHEUERVPg4gxDm3+Hj8BL+nsr0AdyTuntL7dX0I23PwZmeXbCbwT+GHOegWQ/Snt3Er91p9q9SMaPb2Nzk3R1j5BbfBR0XeR3hlAmRsixuQ9VDABaXqm5WmSzzwJWGISZgsjKnn4WFG4DrNhjtYzrgIWMTHIIoavCgkYkDTz1g98FzOjBCwSd4txLOYjtLXEVesrvuf9ixnkLCcUX9aZhZyTlWU+4+jcta4wJluyk8IJeSvuG1fF1zTsHT4525Kc2jMDO7mkgcfJJl+4yimfsyjLqivAOmMrlzSQmb9CH29hG9ujsBORN/t5y3JBXLG/4UBu5ekl28mh7cKDlPy4Vx9MxuyYPU2Yk1tsKkAvshPWpUEawEPUZGW7LW5Hn8i3KK8faUlRIIF+9AZZ27x3i/K+MBbWhqiP80n0a3p3xOTMU94birAUaA90aSD+SiJMhvYrvVFH26O3tfQ/7nbQpO8Rpog7oHUmsyRBxqVKGfGNn0VxX1gYDkKcCGgSdCT2KmQMktGBQFXpBlaTPiH3AOe2kXcKMs5lYuA83BWWBk0Cbmne067l9IxS5t2Y+WEpNJqKvrXs1pblr9F5v8dqpcyZwGHKeyrLUYgfR81bfU4KudOVMhuErdP/4zT0iZfm4JcexOuQRm78cM6+2PdabKmO91FMBh/7OsiPikOtu/UdiNeigdj9tSJ6+7aiS7gfoHPAqTV4vCVWKQ9CGrSeUbU8pJTfAOZTY4Mchy6xWs8MaW21JZX9pyifEYWTM8WsxGgTaplCdvSmH4G4kNU+62fm0SovA+gTqt1iunhH8kLEqcAZSOKa5JRBaljRa1tGC4BDRpDVjyyG2Ij+SL524WFKdE5JViYjiWhSwUf1RpQz5qMbN9OGoh6qZp2z0CdOnMORivhbBnI0YR/FPFDNCWdiZpT3AGuAFwzuNw1PIA7bSonGL/F2pezI//wFwMeV92bl/Yg7kVKiGR86TXHt68CPgWPItpMrCyanrpYO7cFgvsNX3CSDezQ5ZZwzLeyziaGDLis99OL7zU8bprtKgKJxC/4TO01YSgVyRprW14eArzrWI87zyNTAaKSyHkRWzYxGRqcPQKaAx8TueQ7YhvTmS7/eOM2moT6GLzN1xcXAU8Bv6Oy3cSLwUeBdyDDNGip0JEYnoqLAZZHzOPBLZOF2LaZwbTAVdwbZg67/UwvS1ClHOnjuz4FfI3XARtq7sw0kcBP2csZuxBAD2GekKYLSk9Sc/Ct2DLIZGZwMdKC1+EoqQmysal+LHGS5zYKsAPAs2XLIE0g/o7LFiw+yGOUSgmNOJ5gaZb0PZeuCiVFeRdZuhc6gI0yMcoUXTWuE1igPEXZWOUdjlBc86Vgp0pT5ad1P7UC2ugWPEBlJY5RGSlmR29vWBd0BJTaNMiGLIoEhbBol7XWBDtisU7qRFfOBHNDsbU97glCgDWlyimbyqfQrSYpAGqPsc65FQMUo9P68HiA4SXOO1hXhXoI/rkykKb4OVsrsQhbNBQxJY5SNDPdkl4adBroEDNAUYQs96Vg7NEbZ7EnH2vEG6Y1Si11UrtBM176quHYvcLxSl4ABM9FPC1faf7ArNDnFZJtB1AoLCygUaBLrHQw/vzEN325+7lfeF1Bg4uNxBsGhswptsfKswTOORfahBBxyHrojnsI5Wjmh9bMSUGDaKtqhvD6cauqQaGbRpMJ3sXurkmhzSjQ1PKbtVcnMbX6GKeMOmBZfu4G/K++ZjTglCBtOHTIFMY6mFbbCg561IRrTugZdvTLIcP+OYfjFEVvQGeYRxHNdYARsvKmrlNcfR41c1PrCxIF0mmM7Ahn4GHqjrE2UFLBGF3AzesNcTKjonXIQeqOEYiwHlqM3yj3oDrsJJNCuuJmDWW6ZmyQsYA/tidkN5FCDgGO0RnmFMII8DBetH+1M48HU+NimPBlEn2O2I/P5tcdVP+Eug3vGEbZ9O2MS4pbQ5MCCqzzoWysmY1aEha15jogceN6N3jDL81a2jryO3jCzfChaVboTvi9Bb5QtyLhY7c5szAtTt+y3+lC2LvQj/Q8TwzzJyCPJYdg/I92IO3UTw9zRlBGM4ICzMTNKAziXUL844RDgaswNExFyjGV6gNsxM8pSgn9Kp2zAzDBxpwkhx1gg7qv4dMyLsZUMrbIM2/YsEC3COwZ4DHPDzMtT6boxG3GEYGKYdR70rQ2XY55jVlPBJbB5V5ZJG4aynD70KeD8EeQGDBgLLEa2c5vmlCjcT1g/ZkzUK58ELCO7MeJhBTKxFlDS1/xcil2DROHL+USjOsT7KS4M0gA+m0M8nJNnRb+Loc6eKwc6kfO3Uvf281Y+Moqr50aLLoLXJANMO4ztwhrg8DwjUTXewr5RwtLXjNyAPWNso2K+X9IcfW6T6IjzS5HhkTOV968D/oK4IXk74q3vUYamjCtB2gNrXDAeOX7wQGR7Xny1ftQQiFfYO4EFyO6vgCW6Wj4DgUAgEAgEAoFAIIn/AlHbtcEMVhe8AAAAAElFTkSuQmCC" alt="" width="101" height="222"></div>
 <div id="intro-actor" aria-hidden="true">
   <svg viewBox="0 0 64 78" focusable="false">
     <g class="ia-pose ia-wave">
@@ -1450,7 +1444,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
       seated: introActor.querySelector(".ia-seated")
     };
     var dust = introActor.querySelector(".ia-dust");
-    var sStart = isMobile ? 0.84 : 0.98;
+    /* tamanho do palco: acompanha o desenho grande da cortina, para a
+       troca no alto do pulo não encolher o boneco de repente */
+    var sStart = isMobile ? 1.47 : 1.72;
     var flags = {}, curPose = "", startFeet = null, lean = 1, arcH = 120;
     var startT = performance.now();
     function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
@@ -1481,7 +1477,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
       void introActor.getBoundingClientRect();
       introActor.classList.add("ia-pop");
     }
-    /* pés no palco: embaixo do desenho, acima do nome */
+    /* pés no palco: na base do desenho grande, centro da cortina */
     function stageFeet(){
       var r = preFigure.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.bottom - 7 };
@@ -1519,7 +1515,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
           var jump = seg(t, T.hop + 120, T.swap);
           var sy = lerp(1, 0.86, easeOut(crouch)) + 0.21 * easeOut(jump);
           preFigure.style.transform =
-            "translateY(" + (-38 * easeOut(jump)).toFixed(1) + "px)" +
+            "translateY(" + (-54 * easeOut(jump)).toFixed(1) + "px)" +
             " rotate(" + (-5 * jump).toFixed(2) + "deg)" +
             " scale(" + (1 + 0.05 * easeOut(crouch) - 0.05 * jump).toFixed(3) + "," + sy.toFixed(3) + ")";
         } else {
@@ -1532,7 +1528,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
           if(t < T.stageLand){
             /* cai de volta no palco, ainda de braço levantado */
             var fall = seg(t, T.swap, T.stageLand);
-            placeActor(feet.x, feet.y - 38 * (1 - Math.pow(fall, 1.6)),
+            placeActor(feet.x, feet.y - 54 * (1 - Math.pow(fall, 1.6)),
               -5 * (1 - fall), sStart, sStart * 1.05);
           } else if(t < T.waveEnd){
             /* pouso com agachamento e o aceno, com um balancinho */
