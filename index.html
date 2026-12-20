@@ -235,6 +235,27 @@ html.menu-open #stick-guide{opacity:0}
   #stick-guide{right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:34px}
 }
 @media print{#stick-guide{display:none!important}}
+/* o pulo: ao rolar para baixo, o bonequinho sentado em cima da primeira
+   foto se prepara, salta em arco e pousa no canto inferior direito,
+   virando o stick-guia; rolando de volta ao topo, ele pula de volta
+   para a foto. Quem viaja é esta cópia fixa (o sentado original some
+   durante o voo e o guia só aparece no pouso), com três poses no mesmo
+   traço e o mesmo pé de risquinho: sentado, no ar de braços para cima
+   e em pé para pousar. A cor acompanha o fundo do canto, como a do guia. */
+#stick-traveler{position:fixed;left:0;top:0;z-index:85;width:42px;color:#fff;pointer-events:none;opacity:0;visibility:hidden;transform-origin:50% 92%;will-change:transform;transition:color .3s ease,filter .3s ease;filter:drop-shadow(1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(-1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(0 1.2px 0 rgba(10,10,12,.8)) drop-shadow(0 -1.2px 0 rgba(10,10,12,.8))}
+#stick-traveler.traveler-on{opacity:.97;visibility:visible}
+#stick-traveler.traveler-light{color:var(--ink);filter:drop-shadow(1.2px 0 0 rgba(233,234,230,.9)) drop-shadow(-1.2px 0 0 rgba(233,234,230,.9)) drop-shadow(0 1.2px 0 rgba(233,234,230,.9)) drop-shadow(0 -1.2px 0 rgba(233,234,230,.9))}
+html.menu-open #stick-traveler{opacity:0!important}
+#stick-traveler svg{display:block;width:100%;height:auto;overflow:visible}
+#stick-traveler .t-pose{opacity:0}
+#stick-traveler .t-pose path{fill:none;stroke:currentColor;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.hero-doodle.journey-away{visibility:hidden}
+/* com o pulo, o guia não desliza para dentro: ele é o pouso, então só
+   troca de lugar com o viajante e amortece com um agachamento rápido */
+#stick-guide.guide-journey{transform:none;transition:opacity .14s ease,color .35s ease}
+#stick-guide.land-pop{animation:guide-land .5s cubic-bezier(.22,1.4,.36,1);transform-origin:50% 100%}
+@keyframes guide-land{0%{transform:scale(1.16,.76)}45%{transform:scale(.95,1.07)}72%{transform:scale(1.04,.96)}100%{transform:scale(1,1)}}
+@media print{#stick-traveler{display:none!important}}
 /* o boneco desenhado pelo próprio Eduardo (data:image/png;base64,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,
    recortado do desenho dele, sem redesenho): ao lado do nome na assinatura
    e na abertura, revelando-se de cima para baixo como se fosse desenhado.
@@ -280,6 +301,8 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
   .egg-spark{display:none}
   #stick-guide,#stick-guide svg,#stick-guide .pose{transition:none}
   #stick-guide .pose.active,#stick-guide .pose.active *{animation:none!important}
+  #stick-traveler{display:none!important}
+  #stick-guide.land-pop{animation:none}
   .nav-figure,.pre-figure{animation:none;-webkit-mask-image:none;mask-image:none}
 }
 </style>
@@ -353,6 +376,28 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
       <path class="accent" d="M50 18.5 C44 13 45.5 6.5 50 9 C54.5 6.5 56 13 50 18.5 Z"/>
       <path d="M32 24 C31 32 31 40 32 47"/><path d="M31 29 C24.5 33.5 20 39.5 17.5 46"/>
       <g class="hand-arm"><path d="M33 30 C42 29.5 50 29 57 28"/><path d="M57 28 L60.5 25.5"/></g>
+      <path d="M32 47 C27.5 54 24.5 61 23.5 69.5"/><path d="M23.5 71 L20.2 71.3"/>
+      <path d="M32 47 C36.5 54 39.5 61 40.5 69.5"/><path d="M40.5 71 L43.8 71.3"/>
+    </g>
+  </svg>
+</div>
+
+<div id="stick-traveler" aria-hidden="true">
+  <svg viewBox="0 0 64 78" focusable="false">
+    <g class="t-pose t-seated">
+      <path d="M33 2.2 C38.5 2 42.6 6 42.4 11.3 C42.2 16.8 37.8 20.9 32.8 20.8 C27.7 20.7 23.6 16.6 23.8 11.2 C24 5.9 27.8 2.4 33 2.2 Z"/><path d="M31.8 25.5 C30.6 30.5 30.9 36.5 32 41.5"/><path d="M31 29 C24 32.5 18.5 38 15.8 44.5"/><path d="M33 29 C40 32.5 45.5 38 48.2 44.5"/><path d="M29.5 41 C25.5 44.5 24.2 48.5 24.4 54 C24.5 57 24.6 59 24.7 60.3"/><path d="M24.7 61.6 L21.4 61.9"/><path d="M34.5 41 C38.5 44.5 39.8 48.5 39.6 54 C39.5 57 39.4 59 39.3 60.3"/><path d="M39.3 61.6 L42.6 61.9"/>
+    </g>
+    <g class="t-pose t-air">
+      <path d="M33 2.5 C38.3 2.3 42.3 6.2 42.1 11.4 C41.9 16.7 37.7 20.7 32.8 20.6 C27.9 20.5 23.9 16.5 24.1 11.3 C24.3 6.1 28 2.7 33 2.5 Z"/>
+      <path d="M32 24 C31 32 30.5 40 31 47"/>
+      <path d="M31 29 C23 26 16 21 11 14"/><path d="M33 29 C41 25 47 19 51 11"/>
+      <path d="M31 47 C26 53 21 58 15 62"/><path d="M15 63.5 L11.8 64.3"/>
+      <path d="M31 47 C29 55 27 62 26 69"/><path d="M26 70.5 L22.8 70.9"/>
+    </g>
+    <g class="t-pose t-stand">
+      <path d="M33 2.5 C38.3 2.3 42.3 6.2 42.1 11.4 C41.9 16.7 37.7 20.7 32.8 20.6 C27.9 20.5 23.9 16.5 24.1 11.3 C24.3 6.1 28 2.7 33 2.5 Z"/>
+      <path d="M32 24 C31 32 31 40 32 47"/><path d="M31 29 C24.5 33.5 20 39.5 17.5 46"/>
+      <path d="M33 29 C40 24 46 17 49.5 8.5"/><path d="M55 11 C57 8.8 58.4 6.4 59.3 3.8"/>
       <path d="M32 47 C27.5 54 24.5 61 23.5 69.5"/><path d="M23.5 71 L20.2 71.3"/>
       <path d="M32 47 C36.5 54 39.5 61 40.5 69.5"/><path d="M40.5 71 L43.8 71.3"/>
     </g>
@@ -1248,8 +1293,14 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
 
   /* stick-guia: muda de pose conforme a seção que cruza o meio da tela e
      inclina de leve na direção da rolagem, como quem acompanha andando.
-     Na abertura ele fica escondido (não cobre os botões do hero) e entra
-     assim que a visita começa a rolar; voltando ao topo, ele se despede. */
+     Ele é o mesmo bonequinho sentado em cima da primeira foto: ao rolar
+     para baixo, o sentado se prepara, pula em arco até o canto inferior
+     direito e pousa virando o guia; rolando de volta ao topo, ele pula
+     de volta para a foto. O pulo acompanha a rolagem (dá para ir e
+     voltar no meio do salto) e só pousa quando a abertura já saiu da
+     frente, para nunca cobrir os botões do hero. Sem movimento
+     (prefers-reduced-motion), vale o comportamento simples de antes:
+     o guia entra quando a visita começa a rolar. */
   var guide = document.getElementById("stick-guide");
   if(guide){
     var guidePoses = {
@@ -1263,15 +1314,24 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
       contato:   { pose: "pose-hand",   light: true }
     };
     var guideCurrent = "inicio";
+    var traveler = document.getElementById("stick-traveler");
+    var seatedDoodle = document.querySelector(".hero-doodle");
+    var journey = !reduced && !!traveler && !!seatedDoodle;
+    var jLanded = false, jColorOverride = false;
+    function syncGuide(){
+      guide.classList.toggle("guide-in", journey ? jLanded : guideCurrent !== "inicio");
+    }
     function setGuide(id){
       var cfg = guidePoses[id];
-      if(!cfg || id === guideCurrent && guide.classList.contains("guide-in") === (id !== "inicio")) return;
-      guideCurrent = id;
-      guide.querySelectorAll(".pose").forEach(function(p){
-        p.classList.toggle("active", p.classList.contains(cfg.pose));
-      });
-      guide.classList.toggle("guide-light", cfg.light);
-      guide.classList.toggle("guide-in", id !== "inicio");
+      if(!cfg) return;
+      if(id !== guideCurrent){
+        guideCurrent = id;
+        guide.querySelectorAll(".pose").forEach(function(p){
+          p.classList.toggle("active", p.classList.contains(cfg.pose));
+        });
+        if(!jColorOverride) guide.classList.toggle("guide-light", cfg.light);
+      }
+      syncGuide();
     }
     if("IntersectionObserver" in window){
       var guideSpy = new IntersectionObserver(function(entries){
@@ -1297,6 +1357,156 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
           leanTimer = setTimeout(function(){ guide.style.setProperty("--lean", "0deg"); }, 170);
         });
       }, { passive: true });
+    }
+
+    if(journey){
+      guide.classList.add("guide-journey");
+      var tSeated = traveler.querySelector(".t-seated");
+      var tAir = traveler.querySelector(".t-air");
+      var tStand = traveler.querySelector(".t-stand");
+      var jStart = { x: 0, y: 0, w: 42 };
+      var jGuide = { w: 40, h: 49, right: 14, bottom: 14 };
+      var jRange = 600, jWidth = window.innerWidth, jTick = false, popTimer = null;
+      function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+      function lerp(a, b, t){ return a + (b - a) * t; }
+      /* mede onde o sentado está (em coordenadas da página, para o voo
+         não depender de onde a rolagem parou) e onde o guia mora.
+         O trecho do pulo é medido uma vez por largura: a barra do
+         navegador aparecendo e sumindo muda só a altura, e recalcular
+         aí faria o bonequinho pular de susto no meio do salto. */
+      function measureJourney(){
+        var r = seatedDoodle.getBoundingClientRect();
+        var w = seatedDoodle.offsetWidth || r.width;
+        jStart.w = w;
+        jStart.x = r.left + r.width / 2 - w / 2 + window.scrollX;
+        jStart.y = r.top + r.height / 2 - (w * 72 / 64) / 2 + window.scrollY;
+        var cs = getComputedStyle(guide);
+        jGuide.w = guide.offsetWidth;
+        jGuide.h = guide.offsetHeight;
+        jGuide.right = parseFloat(cs.right) || 0;
+        jGuide.bottom = parseFloat(cs.bottom) || 0;
+        jRange = Math.max(360, Math.min(720, window.innerHeight * 0.8));
+        traveler.style.width = w + "px";
+      }
+      /* a cor do viajante (e a do guia recém-pousado) segue o fundo que
+         está atrás do canto inferior, não o meio da tela: é lá que ele
+         está pousando. Passado o trecho da abertura, a cor volta a ser
+         a da seção, como antes. */
+      function cornerIsLight(){
+        var y = window.innerHeight - 40, light = false;
+        for(var i = 0; i < themeBlocks.length; i++){
+          var r = themeBlocks[i].getBoundingClientRect();
+          if(r.top <= y) light = blockIsLight(themeBlocks[i]);
+          else break;
+        }
+        return light;
+      }
+      function setTravelerPoses(seated, air, stand){
+        tSeated.style.opacity = seated;
+        tAir.style.opacity = air;
+        tStand.style.opacity = stand;
+      }
+      function updateJourney(){
+        var y = window.scrollY;
+        var p = clamp01(y / jRange);
+        if(y < jRange + window.innerHeight * 0.6){
+          var light = cornerIsLight();
+          traveler.classList.toggle("traveler-light", light);
+          guide.classList.toggle("guide-light", light);
+          jColorOverride = true;
+        } else if(jColorOverride){
+          jColorOverride = false;
+          guide.classList.toggle("guide-light", guidePoses[guideCurrent].light);
+        }
+        if(p <= 0.002){
+          jLanded = false;
+          traveler.classList.remove("traveler-on");
+          seatedDoodle.classList.remove("journey-away");
+          syncGuide();
+          return;
+        }
+        seatedDoodle.classList.add("journey-away");
+        if(p >= 1){
+          traveler.classList.remove("traveler-on");
+          if(!jLanded){
+            jLanded = true;
+            guide.classList.remove("land-pop");
+            void guide.getBoundingClientRect();
+            guide.classList.add("land-pop");
+            if(popTimer) clearTimeout(popTimer);
+            popTimer = setTimeout(function(){ guide.classList.remove("land-pop"); }, 560);
+          }
+          syncGuide();
+          return;
+        }
+        jLanded = false;
+        syncGuide();
+        traveler.classList.add("traveler-on");
+        var takeoff = 0.12;
+        var q = clamp01((p - takeoff) / (1 - takeoff));
+        var tx, ty, rot, sx, sy, scaleW;
+        if(q <= 0){
+          /* preparação: ainda sentado na borda da foto (que sobe com a
+             rolagem), ele se agacha para pegar impulso */
+          var a = p / takeoff;
+          var crouch = 1 - Math.pow(1 - a, 2);
+          tx = jStart.x;
+          ty = jStart.y - y + 3 * crouch;
+          rot = lerp(4, 1, crouch);
+          sx = 1 + 0.13 * crouch;
+          sy = 1 - 0.2 * crouch;
+          scaleW = 1;
+          setTravelerPoses(1, 0, 0);
+        } else {
+          /* voo: sai da borda da foto, abre o arco para dentro da tela
+             (a foto e o canto ficam na mesma margem direita, então sem
+             esse desvio seria só uma queda) e desce acelerando até o
+             canto, esticando no ar e agachando no pouso */
+          var takeX = jStart.x;
+          var takeY = jStart.y - takeoff * jRange;
+          var endX = window.innerWidth - jGuide.right - jGuide.w;
+          var endY = window.innerHeight - jGuide.bottom - jGuide.h;
+          var bow = Math.min(150, window.innerWidth * 0.22);
+          var arc = Math.min(210, window.innerHeight * 0.26);
+          var xProg = q * q * (3 - 2 * q);
+          tx = lerp(takeX, endX, xProg) - Math.sin(Math.PI * q) * bow;
+          ty = lerp(takeY, endY, Math.pow(q, 1.35)) - Math.sin(Math.PI * q) * arc;
+          rot = lerp(1, 0, q) - Math.sin(Math.PI * q) * 10;
+          var stretch = Math.sin(Math.min(q / 0.45, 1) * Math.PI);
+          sx = 1 - 0.07 * stretch;
+          sy = 1 + 0.13 * stretch;
+          if(q > 0.88){
+            var land = (q - 0.88) / 0.12;
+            land = land * land;
+            sx = lerp(sx, 1.15, land);
+            sy = lerp(sy, 0.8, land);
+          }
+          scaleW = lerp(1, jGuide.w / jStart.w, xProg);
+          var seatedO = clamp01(1 - Math.max(0, q - 0.06) / 0.16);
+          var standO = clamp01((q - 0.78) / 0.14);
+          setTravelerPoses(seatedO, Math.max(0, 1 - seatedO - standO), standO);
+        }
+        traveler.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + (sx * scaleW).toFixed(3) + "," + (sy * scaleW).toFixed(3) + ")";
+      }
+      function scheduleJourney(){
+        if(jTick) return;
+        jTick = true;
+        requestAnimationFrame(function(){ jTick = false; updateJourney(); });
+      }
+      measureJourney();
+      updateJourney();
+      window.addEventListener("scroll", scheduleJourney, { passive: true });
+      window.addEventListener("resize", function(){
+        if(window.innerWidth !== jWidth){
+          jWidth = window.innerWidth;
+          measureJourney();
+        }
+        scheduleJourney();
+      }, { passive: true });
+      window.addEventListener("load", function(){ measureJourney(); updateJourney(); });
+      if(document.fonts && document.fonts.ready){
+        document.fonts.ready.then(function(){ measureJourney(); updateJourney(); });
+      }
     }
   }
 
