@@ -220,24 +220,47 @@ section{position:relative}
    a visita e muda de pose a cada seção — acena, pensa, aponta, lê, digita,
    anda e estende a mão no contato. Só entra depois da abertura para não
    cobrir os botões do hero, e enquanto está fora de cena não captura
-   toque nem foco. Clicar nele faz ele reagir: um truque (pulinho,
-   cambalhota, giro — e tonto se insistir), faíscas azuis de marcador e
-   um balãozinho de fala comentando a seção. A cor acompanha o fundo da
+   toque nem foco. Na primeira vez que pousa no canto ele avisa que dá
+   para tocar; clicar faz ele reagir: um truque (pulinho, cambalhota,
+   giro — e tonto se insistir), faíscas azuis de marcador e um
+   balãozinho de fala comentando a seção, com atalho para a próxima.
+   A cor acompanha o fundo da
    seção, com o mesmo contorno fino dos bonequinhos das fotos para ler
    em qualquer fundo. */
-#stick-guide{display:none;position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:clamp(36px,4vw,46px);padding:0;color:#fff;pointer-events:none;opacity:0;transform:translateY(18px) rotate(7deg);transition:opacity .45s ease,transform .55s cubic-bezier(.22,1.4,.36,1),color .35s ease;filter:drop-shadow(1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(-1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(0 1.2px 0 rgba(10,10,12,.8)) drop-shadow(0 -1.2px 0 rgba(10,10,12,.8));-webkit-tap-highlight-color:transparent}
-#stick-guide.guide-in{display:block;opacity:.96;transform:none;pointer-events:auto}
+#stick-guide{display:none;position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:clamp(38px,4vw,48px);color:#fff;pointer-events:none;opacity:0;transform:translateY(18px) rotate(7deg);transition:opacity .45s ease,transform .55s cubic-bezier(.22,1.4,.36,1),color .35s ease;filter:drop-shadow(1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(-1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(0 1.2px 0 rgba(10,10,12,.8)) drop-shadow(0 -1.2px 0 rgba(10,10,12,.8))}
+#stick-guide.guide-in{display:block;opacity:.96;transform:none}
+/* enquanto a página rola ele fica translúcido, para não tapar o conteúdo
+   que passa pelo canto; com o balão aberto ele volta a ficar inteiro,
+   senão a fala desbota junto. O menu aberto continua vencendo os dois. */
+#stick-guide.guide-scrolling{opacity:.5}
+#stick-guide.bubble-open{opacity:.96}
+.guide-btn{display:block;width:100%;padding:0;position:relative;border-radius:16px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;pointer-events:none}
+#stick-guide.guide-in .guide-btn{pointer-events:auto}
 /* sem o pulo (movimento reduzido), ele desliza para dentro do canto;
    com o pulo, quem chega é o viajante e a troca é no pouso */
 #stick-guide.guide-in:not(.guide-journey){animation:guide-enter .55s cubic-bezier(.22,1.4,.36,1)}
 @keyframes guide-enter{from{opacity:0;transform:translateY(18px) rotate(7deg)}to{opacity:.96;transform:none}}
-/* área de toque maior que o desenho, sem mudar o tamanho dele na tela */
-#stick-guide::after{content:"";position:absolute;inset:-14px -12px -14px -16px}
-@media(hover:hover){#stick-guide.guide-in:hover svg{transform:rotate(-5deg) translateY(-2px)}}
+/* área de toque um pouco maior que o desenho (o polegar não precisa
+   mirar no traço), mas sem crescer tanto a ponto de roubar o toque do
+   que estiver atrás dele no canto */
+.guide-btn::after{content:"";position:absolute;inset:-6px -8px -8px -10px}
+@media(hover:hover){#stick-guide.guide-in .guide-btn:hover svg{transform:rotate(-5deg) translateY(-2px)}}
+#stick-guide.guide-in .guide-btn:focus-visible svg{transform:rotate(-5deg) translateY(-2px)}
+/* retorno imediato ao apertar: ele amassa no toque, antes do truque */
+#stick-guide.guide-in .guide-btn:active svg{transition-duration:.08s;transform:scale(.9) rotate(var(--lean,0deg))}
 /* o balãozinho de fala: papel branco com contorno de marcador, o mesmo
-   traço do desenho, nascendo da cabecinha dele */
-.guide-bubble{position:absolute;right:58%;bottom:calc(100% - 4px);z-index:2;width:max-content;max-width:172px;padding:8px 12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px 14px 4px 14px;box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:.84rem;font-weight:700;line-height:1.3;text-align:left;pointer-events:none;opacity:0;transform:translateY(7px) scale(.72) rotate(3deg);transform-origin:88% 100%;transition:opacity .22s ease,transform .38s cubic-bezier(.22,1.45,.36,1)}
-.guide-bubble.show{opacity:1;transform:rotate(-2.5deg)}
+   traço do desenho, nascendo da cabecinha dele — com rabinho apontando
+   para ele e, quando a fala vem de um toque, um atalho para a próxima
+   seção, que é o trabalho de um guia. Escondido, ele sai também da
+   ordem do teclado (visibility), não só da vista. */
+.guide-bubble{position:absolute;right:52%;bottom:calc(100% + 9px);z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:max-content;max-width:min(222px,64vw);padding:12px 14px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:.93rem;font-weight:700;line-height:1.35;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(7px) scale(.72) rotate(3deg);transform-origin:88% 100%;transition:opacity .22s ease,transform .38s cubic-bezier(.22,1.45,.36,1),visibility 0s linear .25s}
+.guide-bubble::after{content:"";position:absolute;right:20px;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.guide-bubble.show{opacity:1;visibility:visible;pointer-events:auto;transform:rotate(-2.5deg);transition:opacity .22s ease,transform .38s cubic-bezier(.22,1.45,.36,1),visibility 0s}
+.guide-line{display:block}
+.guide-next{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;background:var(--blue);color:#fff;border-radius:999px;text-decoration:none;font-size:.87rem;font-weight:800;line-height:1.15;text-align:center;transition:background .2s ease,transform .15s ease}
+.guide-next:hover{background:var(--ink)}
+.guide-next:active{transform:scale(.96)}
+.guide-bubble.no-action .guide-next{display:none}
 /* os truques do clique: o desenho inteiro se mexe, o balão fica parado */
 #stick-guide.tricking svg{transform-origin:50% 55%}
 #stick-guide[data-trick="1"].tricking svg{animation:guide-trick-hop .55s cubic-bezier(.22,1.4,.36,1)}
@@ -254,7 +277,8 @@ section{position:relative}
 #stick-guide.tricking .g-star.s3{animation-delay:.18s}
 @keyframes guide-star-pop{0%{opacity:0;transform:scale(.3) rotate(-20deg)}35%{opacity:1}100%{opacity:0;transform:scale(1.3) rotate(28deg)}}
 #stick-guide.guide-light{color:var(--ink);filter:drop-shadow(1.2px 0 0 rgba(233,234,230,.9)) drop-shadow(-1.2px 0 0 rgba(233,234,230,.9)) drop-shadow(0 1.2px 0 rgba(233,234,230,.9)) drop-shadow(0 -1.2px 0 rgba(233,234,230,.9))}
-html.menu-open #stick-guide{opacity:0;pointer-events:none}
+/* visibility junto: sem ele, o teclado ainda alcançava o guia atrás do menu */
+html.menu-open #stick-guide{opacity:0;visibility:hidden;pointer-events:none}
 #stick-guide svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(var(--lean,0deg));transform-origin:50% 92%;transition:transform .35s ease}
 #stick-guide .pose{opacity:0;transform:translateY(5px) scale(.9) rotate(-4deg);transform-origin:50% 62%;transition:opacity .28s ease,transform .42s cubic-bezier(.22,1.45,.36,1)}
 #stick-guide .pose.active{opacity:1;transform:none}
@@ -280,7 +304,7 @@ html.menu-open #stick-guide{opacity:0;pointer-events:none}
 @media(max-width:820px){
   /* proporcional ao bonequinho sentado na foto (36px): menor que isso o
      traço engrossa em relação ao desenho e ele deforma */
-  #stick-guide{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:40px}
+  #stick-guide{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:44px}
 }
 @media print{#stick-guide{display:none!important}}
 /* o pulo: ao começar a rolar, o bonequinho sentado em cima da primeira
@@ -393,6 +417,8 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
   #stick-guide.guide-in:not(.guide-journey){animation:none}
   #stick-guide .g-star{display:none}
   .guide-bubble{transition:none;transform:rotate(-2.5deg)}
+  .guide-next{transition:none}
+  #stick-guide.guide-in .guide-btn:active svg{transform:none}
   #stick-traveler{display:none!important}
   #stick-guide.land-pop,.hero-doodle.settle,.hero-photo .frame.land-nudge{animation:none}
   #site-nav{transition:none}
@@ -435,8 +461,8 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
 <div id="progress" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true"><span>ABRIR</span></div>
 
-<button id="stick-guide" type="button" aria-label="Bonequinho guia — toque para ele reagir">
-  <span class="guide-bubble" aria-hidden="true"></span>
+<div id="stick-guide">
+  <button class="guide-btn" type="button" aria-label="Bonequinho guia — toque para ele reagir">
   <svg viewBox="0 0 64 78" aria-hidden="true" focusable="false">
     <g class="pose pose-wave active">
       <path d="M33 2.5 C38.3 2.3 42.3 6.2 42.1 11.4 C41.9 16.7 37.7 20.7 32.8 20.6 C27.9 20.5 23.9 16.5 24.1 11.3 C24.3 6.1 28 2.7 33 2.5 Z"/>
@@ -503,7 +529,12 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
     <path class="g-star s2" d="M4 12 l1.6 4.1 4.1 1.6 -4.1 1.6 -1.6 4.1 -1.6 -4.1 -4.1 -1.6 4.1 -1.6 Z"/>
     <path class="g-star s3" d="M60 34 l1.5 3.9 3.9 1.5 -3.9 1.5 -1.5 3.9 -1.5 -3.9 -3.9 -1.5 3.9 -1.5 Z"/>
   </svg>
-</button>
+  </button>
+  <div class="guide-bubble no-action">
+    <span class="guide-line" aria-live="polite"></span>
+    <a class="guide-next" href="#conteudo">próxima: Verbete ↓</a>
+  </div>
+</div>
 
 <div id="stick-traveler" aria-hidden="true">
   <svg viewBox="0 0 64 78" focusable="false">
@@ -2337,12 +2368,34 @@ html.lb-open,html.lb-open body{overflow:hidden}
       contato:   { pose: "pose-hand",   light: true }
     };
     var guideCurrent = "inicio";
+    var guideBtn = guide.querySelector(".guide-btn");
+    var guideNames = {
+      inicio: "Início", conteudo: "Verbete", sobre: "Sobre",
+      projetos: "Projetos", pesquisa: "Pesquisa e extensão",
+      habilidades: "Competências", trajetoria: "Trajetória", contato: "Contato"
+    };
+    /* estado do balão e da dica inicial (as funções de mostrar/esconder
+       ficam mais abaixo, junto do clique; aqui só o estado, para o
+       syncGuide poder consultá-lo desde a primeira chamada) */
+    var bubbleOpen = false, guideInteracted = false, hintDone = false;
+    var hintTimer = null, lastScrollAt = 0;
     var traveler = document.getElementById("stick-traveler");
     var seatedDoodle = document.querySelector(".hero-doodle");
     var journey = !reduced && !!traveler && !!seatedDoodle;
     var jLanded = false, jColorOverride = false;
     function syncGuide(){
       guide.classList.toggle("guide-in", journey ? jLanded : guideCurrent !== "inicio");
+      if(guide.classList.contains("guide-in")){
+        /* primeira vez no canto: ele se apresenta e avisa que dá para
+           tocar, senão ninguém descobre. Só uma vez, e só depois que a
+           rolagem assenta (o maybeHint espera), para a dica não passar
+           voando no meio do pulo. */
+        if(!hintDone && !guideInteracted && !hintTimer){
+          hintTimer = setTimeout(function(){ hintTimer = null; maybeHint(); }, 1100);
+        }
+      } else if(bubbleOpen){
+        hideBubble();
+      }
     }
     function setGuide(id){
       var cfg = guidePoses[id];
@@ -2353,6 +2406,12 @@ html.lb-open,html.lb-open body{overflow:hidden}
           p.classList.toggle("active", p.classList.contains(cfg.pose));
         });
         if(!jColorOverride) guide.classList.toggle("guide-light", cfg.light);
+        /* mudou de seção, a fala anterior ficou velha: fecha o balão */
+        if(bubbleOpen) hideBubble();
+      }
+      if(guideBtn){
+        guideBtn.setAttribute("aria-label",
+          "Bonequinho guia — você está em " + guideNames[id] + ". Toque para ele reagir");
       }
       syncGuide();
     }
@@ -2386,8 +2445,16 @@ html.lb-open,html.lb-open body{overflow:hidden}
 
     /* clicar no guia: ele faz um truque, solta faíscas e fala. O primeiro
        clique em cada seção comenta onde a visita está; insistindo, ele
-       vai ficando sem graça até ficar tonto — aí a conversa recomeça. */
+       vai ficando sem graça até ficar tonto — aí a conversa recomeça.
+       O balão fica tempo de ler a fala e alcançar o atalho da próxima
+       seção, e sai do caminho sozinho: rolar para longe, tocar fora,
+       apertar Esc ou trocar de seção fecha. Com o mouse ou o teclado
+       dentro dele, o relógio pausa — ninguém perde o botão no meio do
+       caminho até ele. */
     var guideBubble = guide.querySelector(".guide-bubble");
+    var guideLine = guide.querySelector(".guide-line");
+    var guideNext = guide.querySelector(".guide-next");
+    var guideOrder = Object.keys(guidePoses);
     var guideLines = {
       inicio: "oi! sou eu, o guia",
       conteudo: "esse é o verbete. chique, né?",
@@ -2401,8 +2468,68 @@ html.lb-open,html.lb-open body{overflow:hidden}
     var guideBanter = ["opa!", "de novo? tá bom", "eu só acompanho, não julgo",
       "tá gostando da visita?", "se clicar muito eu fico tonto…"];
     var guideClicks = 0, guideBanterAt = 0, guideSpokeAt = "";
-    var bubbleTimer = null, trickTimer = null;
-    guide.addEventListener("click", function(){
+    var bubbleTimer = null, trickTimer = null, bubbleY = 0, bubbleMs = 0;
+    function updateGuideNext(){
+      if(!guideNext) return;
+      var next = guideOrder[guideOrder.indexOf(guideCurrent) + 1];
+      if(next){
+        guideNext.setAttribute("href", "#" + next);
+        /* nome curto no atalho: "Pesquisa e extensão" quebrava a pílula */
+        guideNext.textContent = "próxima: " +
+          (next === "pesquisa" ? "Pesquisa" : guideNames[next]) + " ↓";
+      } else {
+        guideNext.setAttribute("href", "#inicio");
+        guideNext.textContent = "voltar ao topo ↑";
+      }
+    }
+    function scheduleBubbleHide(ms){
+      if(bubbleTimer) clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(hideBubble, ms);
+    }
+    function showBubble(text, withAction, ms){
+      if(!guideBubble || !guideLine) return;
+      guideBubble.classList.toggle("no-action", !withAction);
+      if(withAction) updateGuideNext();
+      /* a fala entra um quadro depois do balão aparecer: região ao vivo
+         escondida não anuncia, então o texto muda já com ele visível */
+      guideLine.textContent = "";
+      guideBubble.classList.add("show");
+      requestAnimationFrame(function(){ guideLine.textContent = text; });
+      guide.classList.add("bubble-open");
+      guide.classList.remove("guide-scrolling");
+      bubbleOpen = true;
+      bubbleY = window.scrollY;
+      bubbleMs = ms || Math.max(4500, Math.min(7000, 4200 + text.length * 35));
+      scheduleBubbleHide(bubbleMs);
+    }
+    function hideBubble(){
+      if(!bubbleOpen) return;
+      bubbleOpen = false;
+      if(bubbleTimer){ clearTimeout(bubbleTimer); bubbleTimer = null; }
+      if(guideBubble) guideBubble.classList.remove("show");
+      guide.classList.remove("bubble-open");
+    }
+    function maybeHint(){
+      if(hintDone || guideInteracted) return;
+      if(!guide.classList.contains("guide-in")) return;
+      var lb = document.getElementById("preview-lightbox");
+      /* pre-lock: a abertura ainda está na tela e a dica nasceria atrás
+         da cortina, expirando escondida de quem chegou por um link
+         direto para uma seção */
+      if(document.documentElement.classList.contains("menu-open") ||
+         document.documentElement.classList.contains("pre-lock") ||
+         (lb && !lb.hidden) || Date.now() - lastScrollAt < 500){
+        hintTimer = setTimeout(function(){ hintTimer = null; maybeHint(); }, 700);
+        return;
+      }
+      hintDone = true;
+      showBubble("psiu! toca em mim que eu falo", false, 5000);
+    }
+    if(guideBtn) guideBtn.addEventListener("click", function(){
+      guideInteracted = true;
+      hintDone = true;
+      if(hintTimer){ clearTimeout(hintTimer); hintTimer = null; }
+      if(navigator.vibrate) navigator.vibrate(8);
       guideClicks++;
       var line, dizzy = false;
       if(guideSpokeAt !== guideCurrent){
@@ -2424,13 +2551,58 @@ html.lb-open,html.lb-open body{overflow:hidden}
       guide.classList.add("tricking");
       if(trickTimer) clearTimeout(trickTimer);
       trickTimer = setTimeout(function(){ guide.classList.remove("tricking"); }, 1000);
-      if(guideBubble){
-        guideBubble.textContent = line;
-        guideBubble.classList.add("show");
-        if(bubbleTimer) clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(function(){ guideBubble.classList.remove("show"); }, 2700);
+      showBubble(line, true);
+    });
+    if(guideNext) guideNext.addEventListener("click", function(){
+      guideInteracted = true;
+      hideBubble();
+    });
+    if(guideBubble){
+      /* tocar no balão (fora do atalho) dispensa a fala */
+      guideBubble.addEventListener("click", function(ev){
+        if(!(ev.target.closest && ev.target.closest("a"))) hideBubble();
+      });
+      guideBubble.addEventListener("mouseenter", function(){
+        if(bubbleTimer){ clearTimeout(bubbleTimer); bubbleTimer = null; }
+      });
+      guideBubble.addEventListener("mouseleave", function(){
+        if(bubbleOpen && !guideBubble.contains(document.activeElement)){
+          scheduleBubbleHide(2200);
+        }
+      });
+      guideBubble.addEventListener("focusin", function(){
+        if(bubbleTimer){ clearTimeout(bubbleTimer); bubbleTimer = null; }
+      });
+      guideBubble.addEventListener("focusout", function(ev){
+        if(bubbleOpen && !guideBubble.contains(ev.relatedTarget)){
+          scheduleBubbleHide(2200);
+        }
+      });
+    }
+    document.addEventListener("pointerdown", function(ev){
+      if(bubbleOpen && !guide.contains(ev.target)) hideBubble();
+    }, { passive: true });
+    document.addEventListener("keydown", function(ev){
+      if(ev.key === "Escape" && bubbleOpen){
+        var focusInBubble = guideBubble && guideBubble.contains(document.activeElement);
+        hideBubble();
+        if(focusInBubble && guideBtn) guideBtn.focus();
       }
     });
+    /* rolando, ele sai da frente: translúcido enquanto a página se mexe
+       e inteiro de novo quando assenta. Se a visita rolar para longe do
+       balão aberto, a fala fecha em vez de ficar pendurada no canto. */
+    var guideScrollTimer = null;
+    window.addEventListener("scroll", function(){
+      lastScrollAt = Date.now();
+      if(bubbleOpen && Math.abs(window.scrollY - bubbleY) > 160) hideBubble();
+      if(reduced || !guide.classList.contains("guide-in") || bubbleOpen) return;
+      guide.classList.add("guide-scrolling");
+      if(guideScrollTimer) clearTimeout(guideScrollTimer);
+      guideScrollTimer = setTimeout(function(){
+        guide.classList.remove("guide-scrolling");
+      }, 220);
+    }, { passive: true });
 
     if(journey){
       guide.classList.add("guide-journey");
@@ -2453,7 +2625,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
       var ROT_KEYS = [[0, 2], [ANT, -3], [0.35, -11], [0.55, -7], [0.75, -1], [LAND, 2], [1, 0]];
       var jP = 0, jTarget = 0, jRaf = null, jLastT = 0;
       var jWidth = window.innerWidth, popTimer = null, settleTimer = null, landPoseTimer = null, colorTick = false;
-      var seatedW = 42, guideW = 40, guideH = 49, guideRight = 14, guideBottom = 14;
+      var seatedW = 42, guideW = 44, guideH = 54, guideRight = 14, guideBottom = 14;
       var downTrigger = 200, upTrigger = 90;
       var anchor = { x: 0, y: 0 };
       var curPose = "";
@@ -2477,8 +2649,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
         var r = seatedDoodle.getBoundingClientRect();
         seatedW = seatedDoodle.offsetWidth || r.width || seatedW;
         /* fora de cena o guia é display:none e mede zero: a largura
-           espelha o CSS (clamp no desktop, 40px no celular) */
-        guideW = guide.offsetWidth || (window.innerWidth <= 820 ? 40 : Math.max(36, Math.min(46, window.innerWidth * 0.04)));
+           espelha o CSS (clamp no desktop, 44px no celular) */
+        guideW = guide.offsetWidth || (window.innerWidth <= 820 ? 44 : Math.max(38, Math.min(48, window.innerWidth * 0.04)));
         guideH = guide.offsetHeight || guideW * 78 / 64;
         var cs = getComputedStyle(guide);
         guideRight = parseFloat(cs.right) || 0;
