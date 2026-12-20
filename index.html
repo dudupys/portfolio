@@ -218,14 +218,43 @@ section{position:relative}
 .hero-doodle{--tilt:2deg;top:-27px;right:18px;color:#fff;filter:drop-shadow(1.3px 0 0 rgba(10,10,12,.85)) drop-shadow(-1.3px 0 0 rgba(10,10,12,.85)) drop-shadow(0 1.3px 0 rgba(10,10,12,.85)) drop-shadow(0 -1.3px 0 rgba(10,10,12,.85))}
 /* stick-guia: um bonequinho só, pequeno no canto inferior, que acompanha
    a visita e muda de pose a cada seção — acena, pensa, aponta, lê, digita,
-   anda e estende a mão no contato. Superficial de propósito: sem fundo,
-   sem texto, sem capturar toque, e só entra depois da abertura para não
-   cobrir os botões do hero. A cor acompanha o fundo da seção, com o mesmo
-   contorno fino dos bonequinhos das fotos para ler em qualquer fundo. */
-#stick-guide{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:clamp(36px,4vw,46px);color:#fff;pointer-events:none;opacity:0;transform:translateY(18px) rotate(7deg);transition:opacity .45s ease,transform .55s cubic-bezier(.22,1.4,.36,1),color .35s ease;filter:drop-shadow(1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(-1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(0 1.2px 0 rgba(10,10,12,.8)) drop-shadow(0 -1.2px 0 rgba(10,10,12,.8))}
-#stick-guide.guide-in{opacity:.96;transform:none}
+   anda e estende a mão no contato. Só entra depois da abertura para não
+   cobrir os botões do hero, e enquanto está fora de cena não captura
+   toque nem foco. Clicar nele faz ele reagir: um truque (pulinho,
+   cambalhota, giro — e tonto se insistir), faíscas azuis de marcador e
+   um balãozinho de fala comentando a seção. A cor acompanha o fundo da
+   seção, com o mesmo contorno fino dos bonequinhos das fotos para ler
+   em qualquer fundo. */
+#stick-guide{display:none;position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:clamp(36px,4vw,46px);padding:0;color:#fff;pointer-events:none;opacity:0;transform:translateY(18px) rotate(7deg);transition:opacity .45s ease,transform .55s cubic-bezier(.22,1.4,.36,1),color .35s ease;filter:drop-shadow(1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(-1.2px 0 0 rgba(10,10,12,.8)) drop-shadow(0 1.2px 0 rgba(10,10,12,.8)) drop-shadow(0 -1.2px 0 rgba(10,10,12,.8));-webkit-tap-highlight-color:transparent}
+#stick-guide.guide-in{display:block;opacity:.96;transform:none;pointer-events:auto}
+/* sem o pulo (movimento reduzido), ele desliza para dentro do canto;
+   com o pulo, quem chega é o viajante e a troca é no pouso */
+#stick-guide.guide-in:not(.guide-journey){animation:guide-enter .55s cubic-bezier(.22,1.4,.36,1)}
+@keyframes guide-enter{from{opacity:0;transform:translateY(18px) rotate(7deg)}to{opacity:.96;transform:none}}
+/* área de toque maior que o desenho, sem mudar o tamanho dele na tela */
+#stick-guide::after{content:"";position:absolute;inset:-14px -12px -14px -16px}
+@media(hover:hover){#stick-guide.guide-in:hover svg{transform:rotate(-5deg) translateY(-2px)}}
+/* o balãozinho de fala: papel branco com contorno de marcador, o mesmo
+   traço do desenho, nascendo da cabecinha dele */
+.guide-bubble{position:absolute;right:58%;bottom:calc(100% - 4px);z-index:2;width:max-content;max-width:172px;padding:8px 12px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px 14px 4px 14px;box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:.84rem;font-weight:700;line-height:1.3;text-align:left;pointer-events:none;opacity:0;transform:translateY(7px) scale(.72) rotate(3deg);transform-origin:88% 100%;transition:opacity .22s ease,transform .38s cubic-bezier(.22,1.45,.36,1)}
+.guide-bubble.show{opacity:1;transform:rotate(-2.5deg)}
+/* os truques do clique: o desenho inteiro se mexe, o balão fica parado */
+#stick-guide.tricking svg{transform-origin:50% 55%}
+#stick-guide[data-trick="1"].tricking svg{animation:guide-trick-hop .55s cubic-bezier(.22,1.4,.36,1)}
+@keyframes guide-trick-hop{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(2px) scale(1.13,.8)}55%{transform:translateY(-17px) rotate(-7deg) scale(.95,1.07)}80%{transform:translateY(0) scale(1.09,.87)}100%{transform:translateY(0) scale(1,1)}}
+#stick-guide[data-trick="2"].tricking svg{animation:guide-trick-flip .72s cubic-bezier(.3,.7,.4,1)}
+@keyframes guide-trick-flip{0%{transform:translateY(0) rotate(0) scale(1,1)}18%{transform:translateY(2px) rotate(6deg) scale(1.12,.82)}45%{transform:translateY(-21px) rotate(-165deg)}72%{transform:translateY(-19px) rotate(-292deg)}90%{transform:translateY(0) rotate(-360deg) scale(1.1,.86)}100%{transform:translateY(0) rotate(-360deg) scale(1,1)}}
+#stick-guide[data-trick="3"].tricking svg{animation:guide-trick-spin .66s cubic-bezier(.3,.7,.4,1)}
+@keyframes guide-trick-spin{0%{transform:translateY(0) rotate(0) scale(1,1)}20%{transform:translateY(2px) scale(1.12,.82)}55%{transform:translateY(-15px) rotate(195deg) scale(1.06)}88%{transform:translateY(0) rotate(360deg) scale(1.09,.87)}100%{transform:translateY(0) rotate(360deg) scale(1,1)}}
+#stick-guide[data-trick="4"].tricking svg{animation:guide-trick-dizzy .95s ease-in-out}
+@keyframes guide-trick-dizzy{0%{transform:rotate(0)}18%{transform:rotate(-15deg) translateY(-3px)}40%{transform:rotate(12deg)}62%{transform:rotate(-9deg) translateY(-2px)}82%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+#stick-guide .g-star{fill:var(--blue2);stroke:none;opacity:0;transform-box:fill-box;transform-origin:center}
+#stick-guide.tricking .g-star{animation:guide-star-pop .62s ease-out}
+#stick-guide.tricking .g-star.s2{animation-delay:.09s}
+#stick-guide.tricking .g-star.s3{animation-delay:.18s}
+@keyframes guide-star-pop{0%{opacity:0;transform:scale(.3) rotate(-20deg)}35%{opacity:1}100%{opacity:0;transform:scale(1.3) rotate(28deg)}}
 #stick-guide.guide-light{color:var(--ink);filter:drop-shadow(1.2px 0 0 rgba(233,234,230,.9)) drop-shadow(-1.2px 0 0 rgba(233,234,230,.9)) drop-shadow(0 1.2px 0 rgba(233,234,230,.9)) drop-shadow(0 -1.2px 0 rgba(233,234,230,.9))}
-html.menu-open #stick-guide{opacity:0}
+html.menu-open #stick-guide{opacity:0;pointer-events:none}
 #stick-guide svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(var(--lean,0deg));transform-origin:50% 92%;transition:transform .35s ease}
 #stick-guide .pose{opacity:0;transform:translateY(5px) scale(.9) rotate(-4deg);transform-origin:50% 62%;transition:opacity .28s ease,transform .42s cubic-bezier(.22,1.45,.36,1)}
 #stick-guide .pose.active{opacity:1;transform:none}
@@ -360,6 +389,10 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
   .egg-spark{display:none}
   #stick-guide,#stick-guide svg,#stick-guide .pose{transition:none}
   #stick-guide .pose.active,#stick-guide .pose.active *{animation:none!important}
+  #stick-guide.tricking svg{animation:none}
+  #stick-guide.guide-in:not(.guide-journey){animation:none}
+  #stick-guide .g-star{display:none}
+  .guide-bubble{transition:none;transform:rotate(-2.5deg)}
   #stick-traveler{display:none!important}
   #stick-guide.land-pop,.hero-doodle.settle,.hero-photo .frame.land-nudge{animation:none}
   #site-nav{transition:none}
@@ -402,8 +435,9 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
 <div id="progress" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true"><span>ABRIR</span></div>
 
-<div id="stick-guide" aria-hidden="true">
-  <svg viewBox="0 0 64 78" focusable="false">
+<button id="stick-guide" type="button" aria-label="Bonequinho guia — toque para ele reagir">
+  <span class="guide-bubble" aria-hidden="true"></span>
+  <svg viewBox="0 0 64 78" aria-hidden="true" focusable="false">
     <g class="pose pose-wave active">
       <path d="M33 2.5 C38.3 2.3 42.3 6.2 42.1 11.4 C41.9 16.7 37.7 20.7 32.8 20.6 C27.9 20.5 23.9 16.5 24.1 11.3 C24.3 6.1 28 2.7 33 2.5 Z"/>
       <path d="M32 24 C31 32 31 40 32 47"/><path d="M31 29 C24.5 33.5 20 39.5 17.5 46"/>
@@ -465,8 +499,11 @@ html.pre-lock,html.pre-lock body{overflow:hidden}
       <path d="M32 47 C27.5 54 24.5 61 23.5 69.5"/><path d="M23.5 71 L20.2 71.3"/>
       <path d="M32 47 C36.5 54 39.5 61 40.5 69.5"/><path d="M40.5 71 L43.8 71.3"/>
     </g>
+    <path class="g-star s1" d="M57 -3 l1.9 4.9 4.9 1.9 -4.9 1.9 -1.9 4.9 -1.9 -4.9 -4.9 -1.9 4.9 -1.9 Z"/>
+    <path class="g-star s2" d="M4 12 l1.6 4.1 4.1 1.6 -4.1 1.6 -1.6 4.1 -1.6 -4.1 -4.1 -1.6 4.1 -1.6 Z"/>
+    <path class="g-star s3" d="M60 34 l1.5 3.9 3.9 1.5 -3.9 1.5 -1.5 3.9 -1.5 -3.9 -3.9 -1.5 3.9 -1.5 Z"/>
   </svg>
-</div>
+</button>
 
 <div id="stick-traveler" aria-hidden="true">
   <svg viewBox="0 0 64 78" focusable="false">
@@ -2347,6 +2384,54 @@ html.lb-open,html.lb-open body{overflow:hidden}
       }, { passive: true });
     }
 
+    /* clicar no guia: ele faz um truque, solta faíscas e fala. O primeiro
+       clique em cada seção comenta onde a visita está; insistindo, ele
+       vai ficando sem graça até ficar tonto — aí a conversa recomeça. */
+    var guideBubble = guide.querySelector(".guide-bubble");
+    var guideLines = {
+      inicio: "oi! sou eu, o guia",
+      conteudo: "esse é o verbete. chique, né?",
+      sobre: "esse aí é o Eduardo de verdade",
+      projetos: "toca num projeto pra ver de perto",
+      pesquisa: "cinco projetos em 2026. puxado!",
+      habilidades: "digitando... quer dizer, trabalhando",
+      trajetoria: "quatro anos de IFRN até aqui",
+      contato: "manda um oi pra ele, vai"
+    };
+    var guideBanter = ["opa!", "de novo? tá bom", "eu só acompanho, não julgo",
+      "tá gostando da visita?", "se clicar muito eu fico tonto…"];
+    var guideClicks = 0, guideBanterAt = 0, guideSpokeAt = "";
+    var bubbleTimer = null, trickTimer = null;
+    guide.addEventListener("click", function(){
+      guideClicks++;
+      var line, dizzy = false;
+      if(guideSpokeAt !== guideCurrent){
+        guideSpokeAt = guideCurrent;
+        guideBanterAt = 0;
+        line = guideLines[guideCurrent] || "oi!";
+      } else if(guideBanterAt >= guideBanter.length){
+        guideBanterAt = 0;
+        dizzy = true;
+        line = "pronto, fiquei tonto";
+      } else {
+        line = guideBanter[guideBanterAt];
+        guideBanterAt++;
+      }
+      var trick = dizzy ? 4 : ((guideClicks - 1) % 3) + 1;
+      guide.setAttribute("data-trick", trick);
+      guide.classList.remove("tricking");
+      void guide.getBoundingClientRect();
+      guide.classList.add("tricking");
+      if(trickTimer) clearTimeout(trickTimer);
+      trickTimer = setTimeout(function(){ guide.classList.remove("tricking"); }, 1000);
+      if(guideBubble){
+        guideBubble.textContent = line;
+        guideBubble.classList.add("show");
+        if(bubbleTimer) clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(function(){ guideBubble.classList.remove("show"); }, 2700);
+      }
+    });
+
     if(journey){
       guide.classList.add("guide-journey");
       var tPoses = {
@@ -2391,8 +2476,10 @@ html.lb-open,html.lb-open body{overflow:hidden}
       function measureJourney(){
         var r = seatedDoodle.getBoundingClientRect();
         seatedW = seatedDoodle.offsetWidth || r.width || seatedW;
-        guideW = guide.offsetWidth || guideW;
-        guideH = guide.offsetHeight || guideH;
+        /* fora de cena o guia é display:none e mede zero: a largura
+           espelha o CSS (clamp no desktop, 40px no celular) */
+        guideW = guide.offsetWidth || (window.innerWidth <= 820 ? 40 : Math.max(36, Math.min(46, window.innerWidth * 0.04)));
+        guideH = guide.offsetHeight || guideW * 78 / 64;
         var cs = getComputedStyle(guide);
         guideRight = parseFloat(cs.right) || 0;
         guideBottom = parseFloat(cs.bottom) || 0;
