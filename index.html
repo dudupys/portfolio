@@ -745,22 +745,28 @@ footer{background:var(--ink);color:#fff;padding:34px var(--pad) 44px}
   .menu-btn{display:flex;align-items:center;min-height:48px;margin:-12px -4px -12px 0;padding:0 4px;color:inherit}
   .menu-word{font-size:1.02rem;font-weight:650;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
   .hero{min-height:auto}
-  .hero-main{padding:104px var(--pad) 0}
+  /* bloco subido: o menu flutua a ~24px do topo, então 64px de respiro
+     já separa sem deixar aquele vão preto entre o menu e o nome */
+  .hero-main{padding:64px var(--pad) 0}
   /* EDUARDO em Archivo expandida (wdth 118) mede ~6,12em de largura:
      o tamanho é limitado pela largura útil (100vw - 40px de respiro)
-     para a palavra inteira caber numa linha só, sem quebrar o "O". */
-  .hero-name .row{font-size:min(15.4vw,calc((100vw - 40px)/6.5))}
+     para a palavra inteira caber numa linha só, sem quebrar o "O".
+     O divisor 6.28 usa quase toda a largura, nome maior sem estourar. */
+  .hero-name .row{font-size:min(16vw,calc((100vw - 40px)/6.28))}
   /* "Medeiros" ancorado no bloco do nome: recolhido da borda direita
      para terminar sob o "S" de Vinícius (que é mais curto que Eduardo)
      e subido até encostar na base dele, em vez de flutuar sozinho
      no vazio entre o nome e a foto. */
-  .hero-name .surname{font-size:2.1rem;right:14vw;bottom:-.52em}
-  .hero-photo{width:min(66vw,272px);margin:44px auto 0}
+  .hero-name .surname{font-size:2.45rem;right:12vw;bottom:-.52em}
+  /* foto maior para preencher a tela junto com o nome ampliado;
+     o seletor com .hero vence o margin-top do bloco do bonequinho */
+  .hero .hero-photo{width:min(78vw,330px);margin:36px auto 0}
   .hero-photo .frame{aspect-ratio:3/3.55}
-  .hero-bottom{margin-top:38px;padding-bottom:44px;gap:22px}
-  .hero-seal{width:96px;height:96px;left:-38px;bottom:22px}
+  .hero-doodle{width:42px;top:-27px;right:14px}
+  .hero-bottom{margin-top:34px;padding-bottom:44px;gap:22px}
+  .hero-seal{width:112px;height:112px;left:-34px;bottom:24px}
   .cta-row{width:100%}
-  .btn{flex:1;justify-content:center;padding:16px 12px;white-space:nowrap;font-size:.94rem}
+  .btn{flex:1;justify-content:center;padding:19px 8px;white-space:nowrap;font-size:.98rem}
   .marquee{padding:13px 0}
   .mq-track span{font-size:1.25rem}
   .sec-pad{padding:68px var(--pad)}
